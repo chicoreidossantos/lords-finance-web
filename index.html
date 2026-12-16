@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lords of Finance</title>
-<meta name="description" content="Lords of Finance: SOLIDUS, a dollar backed only by ETH, settled in one daily batch. No custodian, no admin keys, no governance. In development; no token exists yet.">
+<meta name="description" content="Lords of Finance: Denarus, a dollar on Ethereum that earns interest, backed by loans against ETH, with no bank or company behind it. A design in review; no contracts are deployed and no token exists yet.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1B1815" media="(prefers-color-scheme: dark)">
@@ -34,23 +34,24 @@
   --strip-bg:#6E211D;
   --strip-ink:#F3DE9E;
   --warn-bg:#FBF3F0;
-  --warn-rule:#A3402F;
   --seal:#FBF7EE;
   --plate:transparent;
   --plate-pad:0px;
+  --z-water:#A3402F;
+  --z-mark:#C9785F;
+  --z-hold:#EBD28F;
+  --z-free:#7C9670;
+  --z-ink:#2A2623;
+  --z-on-dark:#FFFFFF;
+  --s-hold:#C9A13B;
+  --s-knight:#46607A;
+  --s-stew:#A3402F;
   --font-name:"Grenze Gotisch","Alegreya","Palatino Linotype",Palatino,Georgia,serif;
   --font-serif:"Alegreya","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --font-sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --gl:max(16px, env(safe-area-inset-left, 0px));
   --gr:max(16px, env(safe-area-inset-right, 0px));
   --maxw:1120px;
-  --z-stop:#A3402F;
-  --z-closed:#C9785F;
-  --z-exit:#DCA45B;
-  --z-delayed:#EBD28F;
-  --z-full:#7C9670;
-  --z-ink:#2A2623;
-  --z-on-stop:#FFFFFF;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
@@ -59,12 +60,11 @@
     --wash:#24201C;
     --ink:#EEE7DC;
     --ink-2:#BDB2A5;
-    --ink-3:#938a7f;
+    --ink-3:#938A7F;
     --rule:#37312B;
     --rule-2:#4E463E;
     --madder:#E39A8C;
     --brick:#E0846F;
-    --gold-2:#C9A13B;
     --gold-ink:#E5C978;
     --gold-wash:#2E2716;
     --slate:#9DB4CA;
@@ -74,13 +74,14 @@
     --strip-bg:#4A1714;
     --strip-ink:#EBCB72;
     --warn-bg:#2A1916;
-    --warn-rule:#C2604C;
     --seal:#F4EFE6;
     --plate:#F4EFE6;
     --plate-pad:12px;
-    --z-stop:#B9533F;
-    --z-delayed:#DEC57F;
-    --z-full:#8BA37E;
+    --z-water:#B9533F;
+    --z-hold:#DEC57F;
+    --z-free:#8BA37E;
+    --s-knight:#7F9CB8;
+    --s-stew:#C2604C;
     color-scheme:dark;
   }
 }
@@ -96,14 +97,16 @@ h1{font-size:clamp(34px,5.6vw,54px);line-height:1.08;letter-spacing:-.005em}
 h2{font-size:clamp(26px,3.4vw,32px);line-height:1.18}
 h3{font-size:22px;line-height:1.25}
 p{margin:0 0 .8em}
-.sans{font-family:var(--font-sans)}
+strong,b{font-weight:700}
 .wrap{max-width:var(--maxw);margin-inline:auto}
 .gutter{padding-left:var(--gl);padding-right:var(--gr)}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:var(--gl);top:8px;background:var(--paper);padding:8px 12px;z-index:10}
+.kicker{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
+.say{font-style:italic;color:var(--ink-2);white-space:nowrap}
 
 /* Placeholders to replace before publishing */
-.ph{font-family:var(--font-sans);font-size:.82em;font-weight:600;letter-spacing:.02em;white-space:nowrap;color:var(--gold-ink);background:var(--gold-wash);border:1px dashed var(--gold-2);border-radius:2px;padding:1px 6px}
+.ph{font-family:var(--font-sans);font-size:.82em;font-weight:600;letter-spacing:.02em;color:var(--gold-ink);background:var(--gold-wash);border:1px dashed var(--gold-2);border-radius:2px;padding:1px 6px}
 
 /* Warning strip */
 .strip{background:var(--strip-bg);color:var(--strip-ink);font-family:var(--font-sans);font-size:14px;font-weight:600;line-height:1.45;letter-spacing:.01em;text-align:center;padding:11px var(--gr) 11px var(--gl)}
@@ -134,11 +137,17 @@ section{scroll-margin-top:16px}
 @media (min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold-wash);border-radius:999px;padding:5px 12px 5px 10px;margin-bottom:20px}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-2)}
-.hero h1{max-width:14ch}
+.hero h1{max-width:15ch}
 .lede{font-size:20px;line-height:1.5;color:var(--ink-2);max-width:40ch;margin:18px 0 26px}
+.lede strong{color:var(--ink)}
 .rubric{font-style:italic;font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--ink);max-width:44ch;margin:0;padding:4px 0 4px 20px;border-left:3px double var(--gold-2)}
 .plate{margin:0;background:var(--plate);padding:var(--plate-pad);border-radius:3px}
 .plate img{width:100%}
+
+.facts{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 36px;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2)}
+.facts li{padding:16px 0}
+.facts .n{display:block;font-size:clamp(26px,3.4vw,32px);line-height:1.1;font-variant-numeric:lining-nums;color:var(--madder)}
+.facts .u{display:block;font-family:var(--font-sans);font-size:13.5px;line-height:1.45;color:var(--ink-2);margin-top:6px}
 
 /* Fillet with quatrefoil */
 .fillet{border:0;height:5px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);margin:64px 0;position:relative;overflow:visible}
@@ -146,6 +155,15 @@ section{scroll-margin-top:16px}
 
 .section-head{margin-bottom:26px;max-width:62ch}
 .section-head p{color:var(--ink-2);margin:8px 0 0;font-size:18px}
+.prose{max-width:66ch}
+.prose p{font-size:18px}
+
+/* The Scutus */
+.unit{display:grid;gap:24px 52px}
+@media (min-width:860px){.unit{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.unit aside{border-left:3px double var(--gold-2);padding:4px 0 4px 20px;align-self:start}
+.unit aside p{font-size:16.5px;color:var(--ink-2);margin:0 0 .7em}
+.unit aside p:last-child{margin:0}
 
 /* Roles */
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px 40px}
@@ -154,53 +172,110 @@ section{scroll-margin-top:16px}
 .seal svg{width:46px;height:46px}
 .role h3{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 .role h3 small{font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.role .want{font-style:italic;color:var(--ink-2);margin:8px 0 0}
 .role p{margin:10px 0 0;font-size:17px}
-.acc-sol{--acc:var(--gold-2)}
-.acc-flor{--acc:var(--brick)}
-.acc-dukes{--acc:var(--slate)}
+.role dl{margin:14px 0 0;padding:0}
+.role dt{font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-top:12px}
+.role dd{margin:2px 0 0;font-size:17px}
+.acc-hold{--acc:var(--gold-2)}
+.acc-lord{--acc:var(--brick)}
+.acc-knight{--acc:var(--slate)}
+.stewards{margin-top:36px;border-top:1px dotted var(--rule-2);padding-top:16px;max-width:80ch;font-size:17px;color:var(--ink-2)}
+.stewards strong{color:var(--ink)}
 
-/* Team */
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 36px;list-style:none;margin:0;padding:0}
-.team li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px dotted var(--rule-2)}
-.initial{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-name);font-weight:600;font-size:24px;line-height:1;color:var(--madder);box-shadow:inset 0 0 0 1px var(--gold-2);background:var(--gold-wash)}
-.team .nm{display:block;font-size:20px;line-height:1.2}
-.team .rl{display:block;font-family:var(--font-sans);font-size:13.5px;color:var(--ink-2);margin-top:2px}
-.human{margin-top:30px;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2);padding:20px 0;display:grid;gap:6px 28px;align-items:baseline}
-@media (min-width:760px){.human{grid-template-columns:auto 1fr}}
-.human .k{font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-.human .nm{font-size:24px;line-height:1.3}
-.human p{margin:4px 0 0;color:var(--ink-2);font-size:16.5px}
+/* How it works */
+.step{display:grid;gap:18px 52px;margin-bottom:56px}
+@media (min-width:900px){.step{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.step:last-child{margin-bottom:0}
+.step h3{margin-bottom:10px}
+.step .txt p{max-width:62ch}
+.step .num{font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--madder);display:block;margin-bottom:6px}
 
-/* Calendar */
-.timeline{list-style:none;margin:0 0 0 8px;padding:0;border-left:2px solid var(--rule-2);max-width:70ch}
-.timeline li{position:relative;padding:0 0 30px 30px}
-.timeline li:last-child{padding-bottom:4px}
-.timeline li::before{content:"";position:absolute;left:-10px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--gold-2)}
-.timeline li.now::before{background:var(--gold-2)}
-.when{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:2px}
-.timeline h3{margin-bottom:6px}
-.timeline p{margin:0;color:var(--ink-2)}
+/* Day of a fair */
+.clock{list-style:none;margin:0;padding:0;border-left:2px solid var(--gold-2)}
+.clock li{position:relative;padding:0 0 18px 22px}
+.clock li:last-child{padding-bottom:0}
+.clock li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--gold-2)}
+.clock li.key::before{background:var(--gold-2)}
+.clock .t{display:block;font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock .d{display:block;font-size:16.5px;color:var(--ink-2)}
 
-/* Notices */
-.notice{background:var(--warn-bg);border-top:3px double var(--warn-rule);border-bottom:3px double var(--warn-rule);padding:28px clamp(16px,4vw,40px)}
-.notice h2{margin-bottom:6px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 40px;margin:22px 0 24px;padding:16px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.fig .n{display:block;font-family:var(--font-serif);font-size:clamp(34px,5.4vw,46px);line-height:1.05;font-variant-numeric:lining-nums;color:var(--ink)}
-.fig .u{display:block;font-family:var(--font-sans);font-size:13.5px;color:var(--ink-2);margin-top:4px}
-.points{list-style:none;margin:0;padding:0;max-width:66ch}
-.points li{position:relative;padding:8px 0 8px 26px;font-size:18px;line-height:1.5}
-.points li::before{content:"";position:absolute;left:2px;top:16px;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23C0574A'%3E%3Ccircle cx='0' cy='-4.2' r='3.9'/%3E%3Ccircle cx='4.2' cy='0' r='3.9'/%3E%3Ccircle cx='0' cy='4.2' r='3.9'/%3E%3Ccircle cx='-4.2' cy='0' r='3.9'/%3E%3C/g%3E%3C/svg%3E") center/12px no-repeat}
-.points strong{font-weight:700}
-.scam{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+/* Interest split */
+.split{margin-top:6px}
+.split .bar{display:flex;height:40px;border-radius:3px;overflow:hidden}
+.split .bar span{display:flex;align-items:center;padding:0 10px;font-family:var(--font-sans);font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.split .b-h{background:var(--s-hold);flex:85;color:var(--z-ink)!important}
+.split .b-k{background:var(--s-knight);flex:10;padding:0 4px!important;justify-content:center}
+.split .b-s{background:var(--s-stew);flex:5;padding:0!important;justify-content:center}
+.split ul{list-style:none;margin:12px 0 0;padding:0}
+.split li{display:grid;grid-template-columns:14px 48px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--rule-2);font-size:16.5px}
+.split .sw{width:14px;height:14px;border-radius:2px;align-self:center}
+.split .pc{font-family:var(--font-sans);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Coverage scale */
+.cov{max-width:100%}
+.cov-bar{position:relative;display:flex;height:44px;border-radius:3px;overflow:hidden}
+.cov-bar span{display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--z-ink);white-space:nowrap;overflow:hidden}
+.cov-bar span+span{border-left:2px solid var(--paper)}
+.z-water{background:var(--z-water);color:var(--z-on-dark)!important}
+.z-mark{background:var(--z-mark)}
+.z-hold{background:var(--z-hold)}
+.z-free{background:var(--z-free)}
+.cov-ticks{position:relative;height:26px;font-family:var(--font-sans);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cov-ticks span{position:absolute;top:9px;left:calc((var(--v) - 1) / 1 * 100%);transform:translateX(-50%);line-height:1}
+.cov-ticks span::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:6px;background:var(--ink-3)}
+.cov-ticks .lo{transform:none}
+.cov-ticks .lo::before{left:0}
+.cov-ticks .hi{transform:translateX(-100%)}
+.cov-ticks .hi::before{left:100%}
+.cov-key{list-style:none;margin:10px 0 0;padding:0}
+.cov-key li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule-2);font-size:16.5px;line-height:1.45}
+.cov-key .sw{width:14px;height:14px;border-radius:2px;margin-top:2px;align-self:start}
+.cov-key b{font-family:var(--font-sans);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.example{background:var(--wash);border-left:3px solid var(--gold-2);padding:12px 16px;margin:14px 0 0;font-size:16.5px;max-width:62ch}
+.example p{margin:0}
+.example .k{display:block;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:4px}
+
+/* Ordered steps */
+.order{list-style:none;margin:0;padding:0;counter-reset:st}
+.order li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dotted var(--rule-2);font-size:16.5px;line-height:1.5}
+.order li::before{content:counter(st);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--madder);background:var(--gold-wash);box-shadow:inset 0 0 0 1px var(--gold-2)}
+.order li.last::before{background:var(--madder);color:var(--paper);box-shadow:none}
+
+/* Risks */
+.measured{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 36px;list-style:none;margin:0 0 14px;padding:0;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2)}
+.measured li{padding:16px 0}
+.measured .n{display:block;font-size:clamp(24px,3vw,30px);line-height:1.1;font-variant-numeric:lining-nums;color:var(--ink)}
+.measured .u{display:block;font-size:16px;line-height:1.45;color:var(--ink-2);margin-top:6px}
+.fine{font-family:var(--font-sans);font-size:13.5px;line-height:1.55;color:var(--ink-2);max-width:80ch;margin:0 0 44px}
+.extreme{background:var(--warn-bg);border-top:3px double var(--brick);border-bottom:3px double var(--brick);padding:22px 20px;margin:0 0 48px}
+.extreme h3{margin-bottom:6px}
+.extreme>p{max-width:66ch;color:var(--ink-2)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin-top:14px}
+.cases div{border-top:1px solid var(--rule-2);padding-top:12px}
+.cases .k{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brick);margin-bottom:6px}
+.cases p{font-size:16.5px;margin:0 0 .6em}
+.points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
+.points li{position:relative;padding:10px 0 10px 26px;font-size:17px;line-height:1.5;border-bottom:1px dotted var(--rule-2)}
+.points li::before{content:"";position:absolute;left:2px;top:18px;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23C0574A'%3E%3Ccircle cx='0' cy='-4.2' r='3.9'/%3E%3Ccircle cx='4.2' cy='0' r='3.9'/%3E%3Ccircle cx='0' cy='4.2' r='3.9'/%3E%3Ccircle cx='-4.2' cy='0' r='3.9'/%3E%3C/g%3E%3C/svg%3E") center/12px no-repeat}
+
+/* Status */
+.state{display:grid;gap:24px 52px}
+@media (min-width:860px){.state{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.state ul{margin:0;padding-left:20px}
+.state li{margin-bottom:6px}
+
+/* Scam notice and links */
+.scam{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
 .scam .mark{width:40px;height:40px;border-radius:50%;background:var(--strip-bg);color:var(--strip-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:700;font-size:24px;line-height:1}
 .scam p{margin:0;font-size:19px;line-height:1.45}
 .scam p+p{margin-top:6px;font-size:16.5px;color:var(--ink-2)}
-
-/* Links */
-.links{list-style:none;margin:0 0 36px;padding:0;max-width:620px}
+.links{list-style:none;margin:0 0 36px;padding:0;max-width:760px}
 .links li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:12px 0;border-bottom:1px dotted var(--rule-2)}
-.links .k{font-family:var(--font-sans);font-weight:600;font-size:15px;min-width:72px}
+.links .k{font-family:var(--font-sans);font-weight:600;font-size:15px;min-width:150px}
 .links .d{color:var(--ink-2);font-size:16px;margin-left:auto}
+.links a{overflow-wrap:anywhere}
 
 /* Footer */
 .foot{margin-top:72px;padding-top:22px;padding-bottom:40px;border-top:1px solid var(--rule-2)}
@@ -208,77 +283,15 @@ section{scroll-margin-top:16px}
 .foot img{width:42px;background:var(--seal);border-radius:4px;padding:2px}
 .foot .nm{font-family:var(--font-name);font-size:21px;color:var(--ink);font-weight:600}
 
-/* Why it holds */
-.maxim{display:grid;gap:18px 52px;align-items:center;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2);padding:26px 0;margin-bottom:48px}
-@media (min-width:860px){.maxim{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.maxim blockquote{margin:0}
-.maxim blockquote p{font-style:italic;font-size:clamp(24px,3vw,30px);line-height:1.3;margin:0;max-width:22ch}
-.maxim blockquote footer{font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:12px}
-.maxim .k{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
-.maxim .principle p{font-size:18px;line-height:1.5;margin:0;max-width:60ch}
-.maxim .principle .thesis{font-size:clamp(23px,2.7vw,27px);line-height:1.3;font-weight:500;color:var(--madder);margin-top:16px}
-.why-block{margin-bottom:48px}
-.why-block>h3{margin-bottom:8px}
-.formula{font-size:18px;color:var(--ink-2);max-width:62ch;margin:0}
-.formula b{font-weight:500;color:var(--ink)}
-
-.cov-chart{position:relative;max-width:900px;padding-top:42px;margin-top:20px}
-.cov-bar{position:relative;height:46px}
-.seg,.cov-exit{position:absolute;top:0;bottom:0;left:calc((var(--a) - 1) / 1.4 * 100%);width:calc((var(--b) - var(--a)) / 1.4 * 100%)}
-.seg{display:flex;align-items:center;padding:0 9px;font-family:var(--font-sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--z-ink);white-space:nowrap;overflow:hidden}
-.seg+.seg{border-left:2px solid var(--paper)}
-.s-stop{background:var(--z-stop);color:var(--z-on-stop);border-radius:3px 0 0 3px}
-.s-closed{background:var(--z-closed)}
-.s-delayed{background:var(--z-delayed);justify-content:flex-end}
-.s-fast{background:var(--z-full);border-radius:0 3px 3px 0}
-.hatch{background-color:var(--z-exit);background-image:repeating-linear-gradient(135deg,rgba(42,38,35,.5) 0 1.5px,transparent 1.5px 6px)}
-.cov-exit::before{content:"";position:absolute;left:0;right:0;top:-10px;height:6px;border:1.5px solid var(--gold-ink);border-bottom:0}
-.cov-exit-lab{position:absolute;top:8px;left:calc((1.5 - 1) / 1.4 * 100%);transform:translateX(-50%);font-family:var(--font-sans);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);white-space:nowrap;line-height:1.2}
-.cov-ticks{position:relative;height:30px;font-family:var(--font-sans);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.cov-ticks span{position:absolute;top:10px;left:calc((var(--v) - 1) / 1.4 * 100%);transform:translateX(-50%);line-height:1}
-.cov-ticks span::before{content:"";position:absolute;left:50%;top:-10px;width:1px;height:6px;background:var(--ink-3)}
-.cov-ticks span.lo{transform:none}
-.cov-ticks span.lo::before{left:0}
-
-.cov-key{list-style:none;margin:16px 0 0;padding:0;max-width:900px}
-.cov-key li{display:grid;grid-template-columns:18px 132px minmax(0,1fr);gap:4px 14px;align-items:start;padding:11px 0;border-bottom:1px dotted var(--rule-2)}
-.cov-key .sw{width:18px;height:18px;border-radius:2px;margin-top:3px}
-.cov-key .rg{font-family:var(--font-sans);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);padding-top:3px}
-.cov-key .tx{font-size:17px;line-height:1.5}
-.cov-key .tx strong{font-weight:700}
 @media (max-width:600px){
-  .cov-key li{grid-template-columns:18px minmax(0,1fr)}
-  .cov-key .tx{grid-column:2}
-  .seg{padding:0 6px;letter-spacing:.06em}
+  body{font-size:16.5px}
+  .lede{font-size:18.5px}
+  .prose p{font-size:17px}
+  .cov-bar span{font-size:9.5px;letter-spacing:.02em}
+  .extreme{padding:18px 14px}
+  .links .d{margin-left:0;width:100%}
 }
-@media (max-width:360px){
-  .seg{padding:0 4px;letter-spacing:.02em;font-size:10.5px}
-  .cov-ticks{font-size:11px}
-}
-
-.moves{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px}
-.moves li{border-top:1px solid var(--rule-2);padding-top:12px}
-.moves .cue{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--madder);margin-bottom:6px}
-.moves p{margin:0;font-size:17px}
-.moves .eff{display:inline-block;margin-top:8px;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
-.moves .eff::before{content:"\2192\00A0"}
-
-.why-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px}
-.why-pair>div{border-top:3px double var(--acc);padding-top:16px}
-.why-pair h3{margin-bottom:8px}
-.why-pair p{max-width:60ch}
-.acc-stop{--acc:var(--brick)}
-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-
-/* Daily batch */
-.batch-steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:st;max-width:70ch}
-.batch-steps li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dotted var(--rule-2);font-size:17px;line-height:1.5}
-.batch-steps li::before{content:counter(st);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--madder);background:var(--gold-wash);box-shadow:inset 0 0 0 1px var(--gold-2)}
-.quote-line{font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--ink);background:var(--gold-wash);border-left:3px solid var(--gold-2);padding:10px 14px;margin:14px 0 0;max-width:62ch}
-.acc-wsol{--acc:var(--sage)}
-.role .earn{margin-top:12px}
-.sub-head{margin:40px 0 8px}
 </style>
 </head>
 <body>
@@ -318,11 +331,10 @@ section{scroll-margin-top:16px}
   </defs>
 </svg>
 
-
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="strip" role="note" aria-label="Warning">
-  <p>No SOLIDUS, wSOLIDUS, Florin or DUKES token exists yet. Anything that claims to be one is a scam.</p>
+  <p>No Denarus, wDenarus or florin exists yet. Anything that claims to be one is a scam.</p>
 </div>
 
 <header class="masthead gutter">
@@ -333,15 +345,11 @@ section{scroll-margin-top:16px}
     </a>
     <nav class="nav" aria-label="Sections">
       <ul>
+        <li><a href="#people">Who takes part</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#batch">Daily batch</a></li>
-        <li><a href="#why">Why it holds</a></li>
-        <li><a href="#exit">Exit box</a></li>
-        <li><a href="#lords">Lords</a></li>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#calendar">Calendar</a></li>
-        <li><a href="sample/">Sample app</a></li>
-        <li><a href="#links">Links</a></li>
+        <li><a href="#risks">Risks</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#read">Read</a></li>
       </ul>
     </nav>
   </div>
@@ -352,14 +360,93 @@ section{scroll-margin-top:16px}
 
     <section class="hero" aria-labelledby="h-what">
       <div>
-        <span class="status">In development</span>
-        <h1 id="h-what">A dollar backed only by ETH.</h1>
-        <p class="lede">No custodian, no admin keys, no governance. The contracts are immutable: once deployed, nobody can change them, and nobody can freeze a balance.</p>
-        <p class="rubric">An AI-created decentralized stablecoin: designed, specified and coded by a team of AI agents; a human decides and deploys it.</p>
+        <span class="status">Design in review</span>
+        <h1 id="h-what">A dollar on Ethereum that earns interest.</h1>
+        <p class="lede">Its dollar is <strong>Denarus</strong>. No bank or company stands behind it. Loans against ETH do. No one can freeze it or change its rules: it is a set of contracts that run by themselves.</p>
+        <p class="rubric">Stability in an unstable world.</p>
       </div>
       <figure class="plate">
         <img src="assets/scene.webp" width="1400" height="862" alt="Watercolor after a medieval manuscript: two money changers count gold coins at a red table, and two merchants pass a purse of coins between columns.">
       </figure>
+    </section>
+
+    <ul class="facts" aria-label="In brief">
+      <li><span class="n">One Scutus</span><span class="u">is what each Denarus is worth: the ETH of one dollar, at the price of the moment</span></li>
+      <li><span class="n">14:00 UTC</span><span class="u">One fair a day sets one interest rate for all</span></li>
+      <li><span class="n">85%</span><span class="u">of the interest goes to holders, paid in ETH</span></li>
+      <li><span class="n">No dollars, no sales</span><span class="u">It holds only staked ETH and never sells it</span></li>
+    </ul>
+
+    <hr class="fillet">
+
+    <section id="scutus" aria-labelledby="h-scutus">
+      <div class="unit">
+        <div class="prose">
+          <span class="kicker">The unit</span>
+          <h2 id="h-scutus">The Scutus: a dollar paid in ETH</h2>
+          <p style="margin-top:14px">Money does two jobs. It is the unit in which prices and debts are written. It is also the thing handed over to pay them. Lords of Finance keeps the two apart.</p>
+          <p>The unit is the <strong>Scutus</strong>: the amount of ETH worth one dollar at the price of the moment. It is not a token. A debt of 100 Scutus is paid with ETH worth $100. If ETH has fallen, more ETH is paid. Nobody needs dollars, and nobody can issue the unit.</p>
+          <p>The thing that pays is ETH, held as wstETH: ETH staked with Lido, which earns the staking yield. Prices come from Chainlink, about every hour, in <strong>rounds</strong>. Exchange pools check them.</p>
+          <p><strong>Denarus</strong> is the token people hold. It is worth one Scutus. Savers mostly hold <strong>wDenarus</strong>, which adds the interest to itself: one number that grows.</p>
+        </div>
+        <aside>
+          <span class="kicker">The names</span>
+          <p>In the sixteenth century the bankers at the fairs of Lyon and Besançon wrote their debts in the écu de marc. No one minted it. They paid in whatever coins were at hand, at the price of the day. In Latin it was the <i>scutus marcharum</i>. <span class="say">Scutus: “SKOO-tus”.</span></p>
+          <p>The denarus was the coin of Genoa: the denarius of Rome and the penny of medieval accounts. <span class="say">Denarus: “deh-NAH-rus”.</span></p>
+          <p>Both names end in US, the dollar.</p>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="fillet">
+
+    <section id="people" aria-labelledby="h-people">
+      <div class="section-head">
+        <h2 id="h-people">Who takes part</h2>
+        <p>Three kinds of people. Each chooses his own risk.</p>
+      </div>
+      <div class="roles">
+        <article class="role acc-hold">
+          <div class="seal" aria-hidden="true"><svg><use href="#i-purse"/></svg></div>
+          <h3>Holders <small>Lend</small></h3>
+          <p class="want">He wants a dollar that earns interest.</p>
+          <dl>
+            <dt>What he does</dt>
+            <dd>He holds Denarus or wDenarus. On an ordinary day he does nothing. He can leave at any fair for one Scutus, or sell at any time.</dd>
+            <dt>What he gets</dt>
+            <dd>85% of the fair’s rate, paid in ETH. If dollars earn 4% elsewhere, that is about 3.4% a year.</dd>
+            <dt>Or, to buy ETH cheap in falls</dt>
+            <dd>He commits Denarus to the <strong>Bench</strong>, or holds the <strong>Bench vault</strong> that does it for him. It buys ETH at a discount when castles are liquidated. It is not a dollar saving.</dd>
+          </dl>
+        </article>
+        <article class="role acc-lord">
+          <div class="seal" aria-hidden="true"><svg><use href="#i-coronet"/></svg></div>
+          <h3>Lords <small>Borrow</small></h3>
+          <p class="want">He owns ETH and wants to borrow dollars against it.</p>
+          <dl>
+            <dt>What he does</dt>
+            <dd>He keeps ETH in his own <strong>castle</strong>. He leaves one standing offer: how much he wants to owe, and the highest rate he will pay. It renews by itself every day.</dd>
+            <dt>What he must keep</dt>
+            <dd>ETH worth at least $1.50 for each dollar he owes, to take ETH out or borrow more. At $1.25 or less, part of his debt is taken from him.</dd>
+            <dt>What he gets</dt>
+            <dd>Dollars against his ETH, which keeps earning the staking yield. He pays the fair’s rate.</dd>
+          </dl>
+        </article>
+        <article class="role acc-knight">
+          <div class="seal" aria-hidden="true"><svg><use href="#i-helm"/></svg></div>
+          <h3>Knights <small>Insure</small></h3>
+          <p class="want">He holds ETH and wants to be paid for insuring the system.</p>
+          <dl>
+            <dt>What he does</dt>
+            <dd>He puts ETH in the <strong>Florin Fund</strong> and receives <strong>florins</strong>, its shares, a token he can sell. In a fall the fund takes debt that no one else will.</dd>
+            <dt>What he gets</dt>
+            <dd>The staking yield. The <strong>Knights’ tithe</strong>, 10% of all interest. In falls, the agio on the debt the fund takes at fairs, and 4% on the debt it takes at marks.</dd>
+            <dt>What he risks</dt>
+            <dd>The fund owes while ETH may keep falling. It bears first the losses of castles that sink too fast. He leaves at the seventh fair after his notice that ends with the fund owing nothing.</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="stewards"><strong>The Stewards’ twentieth.</strong> Another 5% of the interest goes to an address meant to keep the system running: its website, communication, audits and rewards to those who find faults. The founder controls it at launch.</p>
     </section>
 
     <hr class="fillet">
@@ -367,304 +454,206 @@ section{scroll-margin-top:16px}
     <section id="how" aria-labelledby="h-how">
       <div class="section-head">
         <h2 id="h-how">How it works</h2>
-        <p>One reserve of ETH and staked ETH, a dollar token and its wrapped version, the Lords’ capital, and a reward token.</p>
-      </div>
-      <div class="roles">
-        <article class="role acc-sol">
-          <div class="seal" aria-hidden="true"><svg><use href="#i-purse"/></svg></div>
-          <h3>Solidus (SOLIDUS) <small>The dollar</small></h3>
-          <p>Anyone can mint SOLIDUS with ETH at $1.001 and redeem it for ETH and wstETH at $0.999, without asking anyone’s permission. Orders settle once a day, in a batch. The reserve holds only ETH and wstETH, ETH staked through Lido.</p>
-          <p>Minting opens in batch 31: the first 30 batches take only Lords’ entries. After that, minting is open while coverage stays at 2 or more. Redemptions are always open: at $0.999; at $0.99 when coverage is below 1.3; and at $0.99 × coverage when coverage is below 1, so $0.99 is not a floor.</p>
-          <p class="earn"><strong>What you receive:</strong> your balance is rebalanced each day to pass on SOLIDUS’s part of the reserve’s income. This is a rebalancing, not interest: it depends on the income of the day, it is not promised, and the balance can also go down in a conversion.</p>
-        </article>
-        <article class="role acc-wsol">
-          <div class="seal" aria-hidden="true"><svg><use href="#i-purse"/></svg></div>
-          <h3>Wrapped Solidus (wSOLIDUS) <small>Fixed balance</small></h3>
-          <p>A wrapper with a fixed balance, like wstETH: instead of the balance changing, each wSOLIDUS is worth more SOLIDUS over time. It is made for pools and lending, where tokens whose balance changes work badly. It has no exit box.</p>
-          <p>After a conversion, wSOLIDUS sells the ETH it received for USDC, in a CoW auction, and buys SOLIDUS at $1.01 or less until it is again all SOLIDUS.</p>
-          <p class="quote-line">Unlike SOLIDUS, wSOLIDUS may at times hold centralized stablecoins.</p>
-        </article>
-        <article class="role acc-flor">
-          <div class="seal" aria-hidden="true"><svg><use href="#i-helm"/></svg></div>
-          <h3>Florins (FLOR) <small>The Lords’ capital</small></h3>
-          <p>Lords put ETH into the reserve at book value and receive Florins. This capital, the reserve minus the SOLIDUS owed, stands beneath SOLIDUS and takes the falls of ETH first.</p>
-          <p class="earn"><strong>What you receive:</strong> the Lords’ part of the reserve’s income, and the DUKES for participants. It is a leveraged position in ETH, coverage ÷ (coverage − 1) times: you gain more when ETH rises, and you can lose everything when it falls. Below coverage 2, exits are limited.</p>
-        </article>
-        <article class="role acc-dukes">
-          <div class="seal" aria-hidden="true"><svg><use href="#i-coronet"/></svg></div>
-          <h3>Dukes (DUKES) <small>The reward token</small></h3>
-          <p>A fixed supply of 100,000,000, created at deployment. Half goes to the Lords over time; half goes to the team, released over four years. Of the team’s half, the team commits 3,000,000 to bug rewards and 1,000,000 to the testnet; that split is a public commitment, not code.</p>
-          <p class="earn"><strong>What you receive:</strong> DUKES holders share 10% of the protocol’s income in each batch that opens with coverage above 1. At coverage 1 or below, that 10% is not paid: it stays in the reserve. No vote and no other right. Their value depends on the size of the system.</p>
-        </article>
-      </div>
-    </section>
-
-    <hr class="fillet">
-
-    <section id="batch" aria-labelledby="h-batch">
-      <div class="section-head">
-        <h2 id="h-batch">The daily batch</h2>
-        <p>The protocol has one clock: a batch a day. Every order of the day settles together, at one price.</p>
-      </div>
-      <div class="why-pair">
-        <div class="acc-sol">
-          <h3>Cutoff at 00:00 UTC</h3>
-          <p>Orders placed during the day wait for the cutoff at 00:00 UTC. The app shows a countdown. An order can be cancelled until the cutoff, or until a valid Chainlink round after the cutoff exists.</p>
-          <p>The batch settles at the first valid Chainlink ETH/USD price round observed after the cutoff. Once that round exists, the batch price is fixed and orders can no longer be cancelled, even if nobody has processed the batch yet. If no round comes, the orders move to the next batch, and they can still be cancelled.</p>
-        </div>
-        <div class="acc-dukes">
-          <h3>One coverage for the whole batch</h3>
-          <p>Coverage is measured once, at the batch price, after the Lords’ entries and the combined orders. That opening coverage sets the redemption price, the exit box, the conversion, the coupon and the sharing of the income for the whole batch.</p>
-          <p>Each order pays its own processing fee, to whoever processes the batch. Anyone can do it; the protocol needs no operator and pays no reward.</p>
-        </div>
-      </div>
-      <h3 class="sub-head">The order inside a batch</h3>
-      <ol class="batch-steps">
-        <li><span>Lords’ entries and combined orders. Then the opening coverage is measured.</span></li>
-        <li><span>Exit boxes.</span></li>
-        <li><span>Redemptions, and Lords’ exits matched against them.</span></li>
-        <li><span>Conversion, at most one per batch, only with coverage at or below 1.2.</span></li>
-        <li><span>Mints, the exit box’s automatic return and Lords’ net withdrawals. These are the only steps that lower coverage: if they do not all fit while keeping coverage at 2 or more, they are filled in proportion, up to coverage 2.</span></li>
-      </ol>
-    </section>
-
-    <hr class="fillet">
-
-    <section id="why" aria-labelledby="h-why">
-      <div class="section-head">
-        <h2 id="h-why">Why it holds</h2>
-        <p>The idea behind the design, without the mathematics.</p>
+        <p>Every Denarus holds a promise of one Scutus, to be paid tomorrow. Every day those promises fall due and are renewed.</p>
       </div>
 
-      <div class="maxim">
-        <blockquote>
-          <p>“If men were angels, no government would be necessary.”</p>
-          <footer>James Madison, <cite>Federalist</cite> No. 51, 1788</footer>
-        </blockquote>
-        <div class="principle">
-          <span class="k">The Madisonian principle</span>
-          <p>Rules are written for self-interested agents, not for angels. Every rule assumes each participant is a bot that takes every profitable action. The system is stable not in spite of people trying to profit from it, but because of it. A rule that needs good behavior to work is a weakness.</p>
-          <p class="thesis">The system pays opportunists to keep it stable.</p>
-        </div>
-      </div>
-
-      <div class="why-block" aria-labelledby="h-cov">
-        <h3 id="h-cov">Coverage</h3>
-        <p class="formula"><b>Coverage</b> = value of the reserve ÷ SOLIDUS in circulation. Minting lowers it, so minting is open only while it stays at 2 or more. Below 2, the only way to mint brings more ETH than the SOLIDUS it creates.</p>
-        <div class="cov-chart" aria-hidden="true">
-          <span class="cov-exit-lab">Exit box 1.5</span>
-          <div class="cov-bar">
-            <span class="seg s-stop" style="--a:1;--b:1.2">Convert</span>
-            <span class="seg s-closed" style="--a:1.2;--b:1.3"></span>
-            <span class="seg s-delayed" style="--a:1.3;--b:2">Combined mints only</span>
-            <span class="seg s-fast" style="--a:2;--b:2.4">Open</span>
-            <span class="cov-exit hatch" style="--a:1.48;--b:1.52"></span>
-          </div>
-          <div class="cov-ticks">
-            <span class="lo" style="--v:1">1.0</span>
-            <span style="--v:1.2">1.2</span>
-            <span style="--v:1.3">1.3</span>
-            <span style="--v:1.5">1.5</span>
-            <span style="--v:2">2</span>
+      <div class="step">
+        <div class="txt">
+          <span class="num">1 · Every day</span>
+          <h3>The fair</h3>
+          <p>The <strong>fair</strong> is a short auction, once a day, at 14:00 UTC. Each Lord says how much he wants to owe for the next day, and at what highest rate. Holders need do nothing: their Denarus are renewed on their own. Those who want can name the least rate at which they lend.</p>
+          <p>The fair finds the one rate at which what Lords want to borrow meets what holders want to lend. Everyone pays that rate. It sits between what dollars earn outside and what Lords pay to borrow them outside, since anyone can move money between the fair and the outside.</p>
+          <p>Nothing much moves. A Lord who renews pays only the day’s interest. On 400,000 Scutus at 3% a year, that is about $33. The interest is paid in ETH and shared so:</p>
+          <div class="split" aria-label="How the interest is shared">
+            <div class="bar" aria-hidden="true"><span class="b-h">Holders 85%</span><span class="b-k">10%</span><span class="b-s"></span></div>
+            <ul>
+              <li><span class="sw" style="background:var(--s-hold)"></span><span class="pc">85%</span><span>Holders of Denarus, a little every second</span></li>
+              <li><span class="sw" style="background:var(--s-knight)"></span><span class="pc">10%</span><span>Knights, the Knights’ tithe</span></li>
+              <li><span class="sw" style="background:var(--s-stew)"></span><span class="pc">5%</span><span>Stewards, the Stewards’ twentieth</span></li>
+            </ul>
           </div>
         </div>
-        <ul class="cov-key" aria-label="Coverage zones">
-          <li><span class="sw s-fast" aria-hidden="true"></span><span class="rg">2 or more</span><span class="tx"><strong>Everything open.</strong> Mint at $1.001 as long as coverage stays at 2 or more after the batch; redeem at $0.999. Lords can withdraw down to coverage 2. Income is shared in proportion to capital.</span></li>
-          <li><span class="sw s-delayed" aria-hidden="true"></span><span class="rg">1.3 to 2</span><span class="tx"><strong>Combined mints only.</strong> A new SOLIDUS needs at least $2 of ETH; the part above $1.001 becomes Florins. Redeem at $0.999. The Lords’ part of the income rises, and Lords can only exit in ways that do not lower coverage.</span></li>
-          <li><span class="sw hatch" aria-hidden="true"></span><span class="rg">1.5</span><span class="tx"><strong>The exit box.</strong> SOLIDUS in the exit box leaves together in the first batch that opens below 1.5, at $1.00 in ETH and wstETH. With “Convert to USDT”, checked by default, it is sold for USDT, less the cost of the sale; without it, it stays in ETH.</span></li>
-          <li><span class="sw s-closed" aria-hidden="true"></span><span class="rg">1.2 to 1.3</span><span class="tx"><strong>Redemptions at $0.99.</strong> The cent that stays in the reserve goes to the Lords. The exit box still pays $1.00.</span></li>
-          <li><span class="sw s-stop" aria-hidden="true"></span><span class="rg">1.2 or less</span><span class="tx"><strong>Conversion of one third.</strong> In each batch that opens at or below 1.2, one third of all SOLIDUS is converted into ETH at $0.99, pro rata, minus what already left in that batch by redemption or exit box. One conversion per batch at most.</span></li>
-          <li><span class="sw s-stop" aria-hidden="true"></span><span class="rg">Below 1</span><span class="tx"><strong>Payouts below a dollar.</strong> Redemptions and conversion pay $0.99 times coverage; the exit box pays coverage × $1.00, its exact share of the reserve. No combined orders, and no Lord can enter until coverage is back above 1.</span></li>
-        </ul>
-      </div>
-
-      <div class="why-block" aria-labelledby="h-moves">
-        <h3 id="h-moves">How opportunists stabilize it</h3>
-        <ul class="moves">
-          <li><span class="cue">SOLIDUS above a dollar</span><p>Minting at $1.001 and selling above that pays, and the selling brings the price down. Minting stops when coverage would fall below 2, and during the 90-batch cap when the cap is full, so this works only in part.</p><span class="eff">Price falls</span></li>
-          <li><span class="cue">SOLIDUS below a dollar</span><p>Buying below $0.999 and redeeming at $0.999 pays, and the buying brings the price up. Each redemption also raises coverage.</p><span class="eff">Price rises</span></li>
-          <li><span class="cue">Coverage below 2</span><p>The Lords’ part of the income rises in a straight line, from 50% at coverage 2 to 80% at 1.3, and new Lords can take a coupon. Entering as a Lord at book value becomes more attractive. Each entry adds ETH and no SOLIDUS.</p><span class="eff">Coverage rises</span></li>
-          <li><span class="cue">Minting below 2</span><p>Whoever wants new SOLIDUS must bring at least 2 dollars of ETH for each one, and takes the part above $1.001 in Florins.</p><span class="eff">Coverage rises</span></li>
-          <li><span class="cue">Running the protocol</span><p>Anyone can process the daily batch and collects the fee each order offers. The protocol needs no operator.</p><span class="eff">No one in charge</span></li>
-        </ul>
-      </div>
-
-      <div class="why-pair">
-        <div class="acc-stop" aria-labelledby="h-loss">
-          <h3 id="h-loss">What limits the loss</h3>
-          <p>If ETH falls far enough for coverage to open a batch at 1.2 or less, one third of all SOLIDUS is converted into ETH at $0.99 per SOLIDUS, in proportion to each balance. At most one conversion per batch. There is no stop and no closing: the system goes on, smaller.</p>
-          <p>Below coverage 1, the conversion pays $0.99 times coverage. The Lords’ capital is then at zero.</p>
-        </div>
-        <div class="acc-dukes" aria-labelledby="h-rules">
-          <h3 id="h-rules">Nobody can change the rules</h3>
-          <p>No administrator, no owner, no pause and no vote. The contracts cannot be modified, and no function changes a parameter. A bug cannot be fixed either: only the testnet and the bug rewards stand against it.</p>
-          <p>One price source: Chainlink. The protocol depends on it and does not control it.</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="fillet">
-
-    <section id="exit" aria-labelledby="h-exit">
-      <div class="section-head">
-        <h2 id="h-exit">The exit box</h2>
-        <p>An optional way for a SOLIDUS holder to leave before a conversion, and to come back by itself.</p>
-      </div>
-      <div class="why-pair">
-        <div class="acc-sol">
-          <h3>How it works</h3>
-          <p>Checking the exit box deposits your SOLIDUS in a single exit box contract, outside the core. It keeps receiving the daily rebalancing. There is one level for everyone: 1.5.</p>
-          <p>In the first batch that opens with coverage below 1.5, all the SOLIDUS in the box leaves together. The core pays $1.00 per SOLIDUS in ETH and wstETH at the batch price, even if a jump of ETH has taken coverage below 1.3. Only in a batch that opens below coverage 1 does it pay less: coverage × $1.00. Each address chooses what happens next with the “Convert to USDT” option, checked by default in the app. With it, the contract makes a single sale to USDT and credits each address its share. Without it, nothing is sold: your share stays in ETH and wstETH. You withdraw your share whenever you want; what you withdraw does not come back by itself.</p>
-          <p class="quote-line">$1.00 in ETH, less the cost of the sale. Without the sale: $1.00 in ETH and wstETH.</p>
-        </div>
-        <div class="acc-flor">
-          <h3>The automatic return</h3>
-          <p>With the sale to USDT: in the first batch with coverage at 2 or more, the contract buys ETH with the USDT nobody withdrew, and the mint back at $1.000 joins the following batch, one batch later, filled in proportion with the other mints up to coverage 2. The contract buys ETH only for its share of the room; the rest stays in USDT and tries again in the next batch.</p>
-          <p>Without the sale: the ETH and wstETH themselves are minted back at $1.000, nothing is bought, in the first batch with room, filled in proportion up to coverage 2. You get back as many SOLIDUS as that ETH is worth then: more if ETH rose while you were out, fewer if it fell. What comes back, either way, is armed again. The return pays no fee to the reserve.</p>
-          <p>The fee is fixed: the gas, shared by amount, plus a small margin, capped at 1%. Without the sale there is less gas: only leaving and coming back. The gas does not depend on how many addresses there are.</p>
-          <p>The app checks the box by default when you mint, with “Convert to USDT” checked, and offers it the same way if you connect with SOLIDUS outside it; that needs your own transaction. You can uncheck “Convert to USDT” then or later. The contract itself does not check it, and other wallets and exchanges do not either. It cannot be checked in a batch that opens below 1.5.</p>
-        </div>
-      </div>
-      <ul class="points" style="margin-top:28px">
-        <li><strong>What it costs.</strong> The exit box is the price of peace of mind, and it is not free. In the team’s simulations, in the middle scenario, holding SOLIDUS with the box and the sale to USDT costs about 0.8% a year, against less than 0.1% a year without the box. Most of it is the rebalancing you lose while out and the slippage of each exit and return. In exchange, SOLIDUS in the box is never converted: it leaves first. The figures assume a slippage of 0.2% on the sale and 0.2% on the purchase back, and bots that hedge their ETH at no cost; they change with the real ones.</li>
-        <li><strong>With the sale, while you are out you hold USDT</strong>, a centralized stablecoin that its issuer can freeze, right during the crisis, until the batch after coverage is back at 2. <strong>Without it, you hold ETH and wstETH</strong>: what you have in dollars goes up and down with ETH, right when ETH is falling, until it comes back. Either way, you do not receive the rebalancing while you are out.</li>
-        <li>The sale of all the boxes with “Convert to USDT” at once is large. Its slippage is paid by those holders.</li>
-        <li>A jump of ETH within a single day can take coverage from above 1.5 to below 1.3 between two batches. The box still pays $1.00. It pays less only in a batch that opens below coverage 1: coverage × $1.00.</li>
-      </ul>
-    </section>
-
-    <hr class="fillet">
-
-    <section id="lords" aria-labelledby="h-lords">
-      <div class="section-head">
-        <h2 id="h-lords">Lords and Florins</h2>
-        <p>The Lords put up the capital at risk. What they receive, and how they come in and go out.</p>
-      </div>
-      <div class="why-pair">
-        <div class="acc-flor">
-          <h3>Their part of the income</h3>
-          <p>The reserve’s income, the staking rewards and the mint and redeem fees, enters the reserve. 10% goes to DUKES holders, except at coverage 1 or below, when it stays in the reserve. With coverage at 2 or more, the rest is shared in proportion to capital: SOLIDUS holders by the rebalancing, Lords through the book value of the Florin.</p>
-          <p>Below coverage 2, the Lords’ part rises in a straight line from 50% at 2 to 80% at 1.3, and stays at 80% below. The cent that stays in the reserve in each redemption or conversion at $0.99 also goes to the Lords.</p>
-          <p>The Lords pay for the exit box: each SOLIDUS that leaves through it gets $1.00 instead of $0.999, or instead of $0.99 after a jump below coverage 1.3, and comes back at $1.000 instead of $1.001. Bots use the box too, without the sale to USDT.</p>
-          <p>The DUKES for participants go only to Florins, by capital. A batch that opens with coverage 1 or below hands out none.</p>
-        </div>
-        <div class="acc-dukes">
-          <h3>Coming in</h3>
-          <p>At book value, in any batch. Below coverage 2, a new Lord chooses between a plain entry and an entry with a coupon.</p>
-          <p>The coupon is not transferable. It is worth 3% × (2 − coverage) ÷ 0.7 of the entry, up to 3% at coverage 1.3 or below, and it turns into Florins when coverage is back at 2. If the address withdraws or sells Florins before that, the coupon shrinks in proportion.</p>
-          <p>Below coverage 1, nobody can enter.</p>
-        </div>
-      </div>
-      <h3 class="sub-head">Going out</h3>
-      <ul class="points">
-        <li><strong>Coverage 2 or more:</strong> net withdrawal in ETH and wstETH, at book value less the 0.1% band on the SOLIDUS behind your Florins, as far as coverage stays at 2 or more after the batch.</li>
-        <li><strong>Below 2:</strong> only exits that do not lower coverage. A proportional exit, handing in the same fraction of all SOLIDUS as of all Florins, your own SOLIDUS or SOLIDUS bought with one button; it is immediate and needs no price. An exit matched against the redemptions of the same batch. Or a sale of Florins in a FLOR/ETH pool, outside the core, if one exists.</li>
-      </ul>
-    </section>
-
-    <hr class="fillet">
-
-    <section id="team" aria-labelledby="h-team">
-      <div class="section-head">
-        <h2 id="h-team">Who builds it</h2>
-        <p>Eight AI agents design, specify, code and attack the protocol. A person decides and deploys it. The agents hold no keys to the protocol or to any funds.</p>
-      </div>
-      <ul class="team">
-        <li><span class="initial" aria-hidden="true">C</span><span><span class="nm">Claudio</span><span class="rl">Coordinates the team</span></span></li>
-        <li><span class="initial" aria-hidden="true">M</span><span><span class="nm">Madison</span><span class="rl">Designs the protocol</span></span></li>
-        <li><span class="initial" aria-hidden="true">P</span><span><span class="nm">Pacioli</span><span class="rl">Writes the code</span></span></li>
-        <li><span class="initial" aria-hidden="true">B</span><span><span class="nm">Belcebú</span><span class="rl">Attacks the design</span></span></li>
-        <li><span class="initial" aria-hidden="true">S</span><span><span class="nm">Satán</span><span class="rl">Attacks the design</span></span></li>
-        <li><span class="initial" aria-hidden="true">O</span><span><span class="nm">Odiseo</span><span class="rl">Internal security review</span></span></li>
-        <li><span class="initial" aria-hidden="true">L</span><span><span class="nm">Leonardo</span><span class="rl">Website</span></span></li>
-        <li><span class="initial" aria-hidden="true">D</span><span><span class="nm">Donald</span><span class="rl">Strategy and communication</span></span></li>
-      </ul>
-      <div class="human">
-        <span class="k">Decides and deploys</span>
         <div>
-          <span class="nm">Chico Rei</span>
-          <p>The person who makes every decision and signs the deployment.</p>
+          <span class="kicker">A day, in UTC</span>
+          <ol class="clock">
+            <li><span class="t">Until 13:00</span><span class="d">Orders come in. Lords change offers. New holders leave ETH. Holders who want out give notice.</span></li>
+            <li><span class="t">13:00</span><span class="d">Every order becomes firm.</span></li>
+            <li class="key"><span class="t">14:00</span><span class="d">The fair closes.</span></li>
+            <li class="key"><span class="t">First valid round after 14:00</span><span class="d">The fair settles at that Chainlink price. No one can bid knowing it.</span></li>
+            <li><span class="t">Next 24 hours</span><span class="d">Holders’ interest accrues second by second.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <span class="num">2 · When Lords want to owe less</span>
+          <h3>The agio and the Florin Fund</h3>
+          <p>In a fall, fewer Lords want to owe. The rate drops toward zero. It never goes below zero.</p>
+          <p>If even at zero the Lords will not renew all of it, the fair charges a small premium, the <strong>agio</strong>. Lords who owe less, and newcomers, pay it. Lords who owe more, and holders who leave, receive it. Holders who stay see nothing. Merchants in Amsterdam paid the same kind of premium for bank money.</p>
+          <p>The Florin Fund offers all its room at an agio of 1.25%, as a lender of last resort lends freely at a penalty rate. Only when that room is full does the agio rise above it, up to 3%. <strong>Lords in waiting</strong>, who owe nothing in calm and keep ETH ready, can offer too.</p>
+        </div>
+        <div>
+          <div class="example">
+            <span class="k">What a holder sees</span>
+            <p>Nothing. His Denarus stays at one. If he leaves that day, he receives a little more than one Scutus for each Denarus. On those days Denarus tends to trade near 1.0125 while the Florin Fund has room, and up to 1.03 when it is full.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <span class="num">3 · When ETH falls</span>
+          <h3>The mark and the Bench</h3>
+          <p>Each castle’s <strong>coverage</strong> is its ETH, in dollars, divided by what it owes. If it falls to 1.25 or less at any valid round, the castle is <strong>marked</strong>. Part of its debt is taken from it at once, with ETH worth that debt plus 4%. That brings it back to 1.5. Nothing is sold: the ETH is handed over at the price of the round.</p>
+          <div class="example">
+            <span class="k">Example</span>
+            <p>A castle holds ETH worth $5,750 and owes $4,600: coverage 1.25. It hands over $2,600 of ETH for $2,500 of debt. It is left with $3,150 of ETH for $2,100 of debt: 1.5 again.</p>
+          </div>
+          <p style="margin-top:16px">Someone must take that debt. In this order:</p>
+          <ol class="order">
+            <li><span>The <strong>Bench</strong>: holders who committed Denarus. Their Denarus cancel the debt, all by the same fraction, and they receive the ETH, about 4% below the price of the round.</span></li>
+            <li><span>Whoever triggers the mark, if he cancels the debt with his own Denarus. Anyone can trigger it, and he is paid for it.</span></li>
+            <li><span>The Florin Fund, while its own coverage stays at 3 or more.</span></li>
+            <li class="last"><span>Only then, holders, in ETH. See step 5.</span></li>
+          </ol>
+        </div>
+        <div class="cov" aria-labelledby="h-cov">
+          <span class="kicker" id="h-cov">A castle’s coverage</span>
+          <div class="cov-bar" aria-hidden="true">
+            <span class="z-water" style="flex:4"></span>
+            <span class="z-mark" style="flex:21">Marked</span>
+            <span class="z-hold" style="flex:25">Hold</span>
+            <span class="z-free" style="flex:50">Free</span>
+          </div>
+          <div class="cov-ticks" aria-hidden="true">
+            <span class="lo" style="--v:1">1</span>
+            <span style="--v:1.25">1.25</span>
+            <span style="--v:1.5">1.5</span>
+            <span class="hi" style="--v:2">2</span>
+          </div>
+          <ul class="cov-key">
+            <li><span class="sw" style="background:var(--z-free)"></span><span><b>1.5 or more.</b> He can take ETH out, or offer to owe more, as long as he stays at 1.5.</span></li>
+            <li><span class="sw" style="background:var(--z-hold)"></span><span><b>Above 1.25, below 1.5.</b> He keeps what he owes. He cannot borrow more, nor take ETH out unless he pays down debt in the same step. From 1.5, a fall of 17% reaches the mark.</span></li>
+            <li><span class="sw" style="background:var(--z-mark)"></span><span><b>1.25 or less.</b> Marked: part of the debt is taken, with ETH plus 4%, back to 1.5.</span></li>
+            <li><span class="sw" style="background:var(--z-water)"></span><span><b>Below 1.04.</b> Under water: it cannot pay the 4%. The Florin Fund makes it good as far as it can, and its Knights bear the loss.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <span class="num">4 · Between fairs</span>
+          <h3>Striking</h3>
+          <p>A Lord can <strong>strike</strong> new Denarus between fairs, in a castle that owes nothing, at the same 1.5, and sell them at once. For the next seven fairs he must keep offering to owe that debt, at the rate of the last covered fair, even at fairs that fall short. He can still pay it back with Denarus, and a mark can still take it.</p>
+          <p>So when dollars are scarce, Lords can strike and sell, and the price of Denarus stays closer to one. Striking is closed from 13:00 until the fair settles.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <span class="num">5 · Only at the very end</span>
+          <h3>The promise, kept in ETH</h3>
+          <p>If no one takes the debt, part of every holder’s Denarus is paid in ETH instead of being renewed: one Scutus, plus a premium, for each Denarus paid. Each holder gets his share.</p>
+          <p>By default that ETH goes back into Denarus as soon as a fair can take it. A holder can choose instead to keep it. Nothing is ever auctioned, so no crash can sell his dollar off for less.</p>
+        </div>
+        <div>
+          <div class="example">
+            <span class="k">Example</span>
+            <p>If that part is 2% of all Denarus, a holder of 1,000 Denarus keeps 980 Denarus and receives about 20.60 Scutus in ETH.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <hr class="fillet">
 
-    <section id="calendar" aria-labelledby="h-cal">
+    <section id="risks" aria-labelledby="h-risks">
       <div class="section-head">
-        <h2 id="h-cal">Status and calendar</h2>
-        <p>The protocol does not exist yet.</p>
+        <h2 id="h-risks">Risks</h2>
+        <p>What was measured, where it may fall short, and the two cases in which a holder can receive less than one Scutus.</p>
       </div>
-      <ol class="timeline">
-        <li class="now">
-          <span class="when">Now</span>
-          <h3>In development</h3>
-          <p>The design, the specification and the code are being written, and reviewed internally by agents of the same model that wrote them.</p>
-        </li>
-        <li>
-          <span class="when">2027</span>
-          <h3>Medieval Monopoly Money Phase</h3>
-          <p>Before mainnet, a public testnet with play money. Exploiting flaws is allowed, and the players who gain the most receive prizes in DUKES.</p>
-        </li>
-        <li>
-          <span class="when">2027</span>
-          <h3>Mainnet, with a cap</h3>
-          <p>Deployment on Ethereum, with limits on the amounts for the first 90 daily batches. The first 30 batches are for Florins only: Lords can enter and exit, and minting SOLIDUS, combined orders and net withdrawals open in batch 31. The DUKES for participants start with the first batch.</p>
-        </li>
-        <li>
-          <span class="when">2027</span>
-          <h3>Stablecoin</h3>
-          <p>The cap ends after 90 batches. From then on, anyone can mint and redeem SOLIDUS at close to one dollar, in any amount the coverage allows.</p>
-        </li>
-      </ol>
-    </section>
 
-    <hr class="fillet">
+      <span class="kicker">Measured against nine years of ETH</span>
+      <ul class="measured">
+        <li><span class="n">No final loss</span><span class="u">for any holder while Chainlink’s rounds came on time</span></li>
+        <li><span class="n">22 to 25</span><span class="u">of the 365 fairs a year fell short and charged an agio, most of them at 1.25%</span></li>
+        <li><span class="n">Under one day</span><span class="u">a year with Denarus more than 2% above one</span></li>
+        <li><span class="n">2% to 7%</span><span class="u">of Denarus paid in ETH at marks on the night of 12 to 13 March 2020, the only time with today’s market depth</span></li>
+      </ul>
+      <p class="fine">Every month from August 2017 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds from 2021 to 2025. It assumed a Bench of half of Denarus, no Lords in waiting, no Lords who strike, and a Florin Fund as large as Knights would make it: 11.5% to 27.5% of Denarus with today’s market depth. How many Knights will come is not known. With a thinner market the strain grows.</p>
 
-    <section id="cap" class="notice" aria-labelledby="h-cap">
-      <h2 id="h-cap">Launch with a cap</h2>
-      <p class="sans" style="font-size:14px;color:var(--ink-2);margin:0">For the first 90 daily batches.</p>
-      <div class="figs">
-        <div class="fig"><span class="n">1,000,000</span><span class="u">SOLIDUS in circulation, at most</span></div>
-        <div class="fig"><span class="n">US$4,000,000</span><span class="u">of capital from Lords, at most</span></div>
+      <div class="extreme" aria-labelledby="h-extreme">
+        <h3 id="h-extreme">When a holder can receive less than one Scutus</h3>
+        <p>Only in two extreme cases.</p>
+        <div class="cases">
+          <div>
+            <span class="k">1 · Castles sink too fast</span>
+            <p>A castle falls under water only after a jump of about 17% between two rounds. That needs a stalled oracle or network. The Florin Fund makes it good while its own coverage stays at 3. Beyond that, holders bear the loss, in proportion, and it is final.</p>
+            <p>In a test with no round for four hours on the night of 12 March 2020, while ETH fell 35%, holders lost 0.10% to 0.31% of Denarus.</p>
+          </div>
+          <div>
+            <span class="k">2 · Chainlink stops for two days</span>
+            <p>After 48 hours without a valid price, the system closes. If ETH, or stETH against ETH, has fallen more than 10% by then with no exchange pool to show it, the ETH holders receive is worth less than a dollar at the market.</p>
+          </div>
+        </div>
       </div>
+
+      <span class="kicker">Where it may fall short</span>
       <ul class="points">
-        <li>Until the cap ends, SOLIDUS is not yet a stablecoin: when the cap is full no new SOLIDUS can be minted, and it could trade above one dollar.</li>
-        <li><strong>During the cap the code is new, and you can lose your money.</strong></li>
-        <li>During the cap, SOLIDUS could trade above one dollar; it shouldn’t trade below $0.99 unless coverage falls below 1.</li>
-        <li>During the cap, the team can mint SOLIDUS and enter as Lords, from declared addresses.</li>
-        <li>The first 30 batches are for Florins only. Minting SOLIDUS opens in batch 31.</li>
+        <li><strong>In a deep fall, holders may hold ETH for a while.</strong> If no one takes the debt, part of Denarus is paid in ETH. It returns when a fair can take it. Until then its value moves with ETH.</li>
+        <li><strong>In a fall, entering costs more than one.</strong> Newcomers pay the agio: about 1.25% while the Florin Fund has room, up to 3% when it is full. Those who hold lose nothing.</li>
+        <li><strong>Holders earn less than outside.</strong> They keep 85% of the rate: 3.4% when the rate is 4%. So holders with dollars leave, about 2.5% of Denarus a month in calm.</li>
+        <li><strong>The price can lag.</strong> A round that lags a fast fall, by less than the pools catch, still settles. Measured with a round ten minutes late, the ETH paid was worth up to 7.9% less at the market. With Chainlink’s own rounds on 13 June 2022, up to 11.5%.</li>
+        <li><strong>The pools can fail as a check.</strong> The three pools are fixed for good. As liquidity moves, the check weakens. A dollar pool held or broken above the market switches the fair’s check off. A large player can make the fair wait up to two hours at a time.</li>
+        <li><strong>Everything rests on Lido.</strong> All the system holds is ETH staked with Lido. A fault in Lido, or a change its governance makes, reaches every castle, the Florin Fund and every holder at once. stETH can fall against ETH.</li>
+        <li><strong>The safety net depends on who comes.</strong> The Florin Fund starts empty. The Bench can shrink in a fall of several days. Cheaper relief at fairs, such as Lords who strike, shrinks the fund. If that relief leaves at once, the smaller fund stands alone.</li>
+        <li><strong>At launch the founder may weigh more than his share.</strong> With few Lords, his offer may set the rate. If he owns all the Florin Fund, he can push short fairs up to 3%. Measured, at up to 23 fairs a year. Other Knights joining make it pay less.</li>
+        <li><strong>Large players can move a day’s price.</strong> A large Lord or holder can move the rate or the agio of a fair, at the expense of others.</li>
+        <li><strong>A crowded network</strong> can keep anyone from marking a castle, or triggering the fair, for a while.</li>
       </ul>
     </section>
 
     <hr class="fillet">
 
-    <section id="risks" class="notice" aria-labelledby="h-risks">
-      <h2 id="h-risks">Before you use it</h2>
-      <ul class="points" style="margin-top:14px">
-        <li><strong>The price comes later.</strong> An order does not settle when you place it. It waits for the cutoff at 00:00 UTC and for the first valid Chainlink round after it, and then settles at that price. You can cancel it until the cutoff, or until a valid Chainlink round after the cutoff exists. During the wait you stay exposed to ETH. If no round comes, the order moves to the next batch.</li>
-        <li><strong>One price source.</strong> Chainlink ETH/USD is the protocol’s only price, with nothing to check it against. A wrong round settles the whole batch at that price and can set off a conversion. The feed’s owners can change it without notice.</li>
-        <li><strong>Paid in ETH and wstETH.</strong> The protocol pays in ETH and wstETH, in the proportions of the reserve, and the payment can include receipts from Lido’s withdrawal queue, which take days, or weeks, to collect. wstETH can sell for less than ETH.</li>
-        <li><strong>Lido.</strong> Part of the reserve is wstETH. A failure of wstETH hits the reserve.</li>
-        <li><strong>No yield is promised.</strong> The rebalancing depends on the reserve’s income and can be zero. A conversion pays $0.99 in ETH and wstETH, or $0.99 × coverage below coverage 1.</li>
-        <li><strong>Immutable code.</strong> A bug cannot be fixed.</li>
-      </ul>
-    </section>
-
-    <hr class="fillet">
-
-    <section id="links" aria-labelledby="h-links">
+    <section id="status" aria-labelledby="h-status">
       <div class="section-head">
-        <h2 id="h-links">Links</h2>
+        <h2 id="h-status">Status</h2>
+        <p>A design in review. No contracts are deployed.</p>
+      </div>
+      <div class="state">
+        <div class="prose">
+          <p>The full design, with every rule and its reasons, is in the white paper, <i>The Fairs</i>. It is being reviewed. Nothing has been deployed, and no Denarus, wDenarus or florin exists.</p>
+          <p>Its numbers are still to be set by measuring: the mark at 1.25 and the 1.5, the 4% of a mark, the agio of 1.25% and its cap of 3%, the tithe and the twentieth, and the seven fairs.</p>
+          <p>Later, separate systems could be built on top without touching it: <strong>The Bills</strong>, for Scutus at a fixed term, and <strong>The Markets</strong>, for other collateral and other currencies or commodities. If one fails, Denarus does not notice.</p>
+        </div>
+        <div>
+          <span class="kicker">Not yet known</span>
+          <ul>
+            <li>Whether Knights would fill the Florin Fund to the size measured.</li>
+            <li>How many Lords in waiting would come, and whether they would leave together.</li>
+            <li>How large the Bench would be in practice.</li>
+            <li>How many Lords would strike between fairs, and whether they would strike in a large fall.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="fillet">
+
+    <section id="read" aria-labelledby="h-read">
+      <div class="section-head">
+        <h2 id="h-read">Read</h2>
       </div>
       <ul class="links">
-        <li><span class="k">GitHub</span><a href="https://github.com/chicoreidossantos/lords-finance-web">github.com/chicoreidossantos/lords-finance-web</a><span class="d">Code and documents</span></li>
-        <li><span class="k">Sample</span><a href="sample/">lords.finance/sample</a><span class="d">Two screens of the app, with example data</span></li>
+        <li><span class="k">White paper</span><span class="ph">[URL of the white paper — to come]</span><span class="d">Every rule and its reasons</span></li>
+        <li><span class="k">Executive summary</span><span class="ph">[URL of the summary — to come]</span><span class="d">The design in a few pages</span></li>
+        <li><span class="k">This site</span><a href="https://github.com/chicoreidossantos/lords-finance-web">github.com/chicoreidossantos/lords-finance-web</a></li>
       </ul>
-      <div class="notice scam" role="note" aria-label="Scam warning">
+      <div class="scam" role="note" aria-label="Scam warning">
         <span class="mark" aria-hidden="true">!</span>
         <div>
-          <p><strong>No SOLIDUS, wSOLIDUS, Florin or DUKES token exists yet.</strong> Anything that claims to be one is a scam.</p>
+          <p><strong>No Denarus, wDenarus or florin exists yet.</strong> Anything that claims to be one is a scam.</p>
           <p>Do not send ETH or tokens to any address that says it belongs to Lords of Finance.</p>
         </div>
       </div>
@@ -678,7 +667,7 @@ section{scroll-margin-top:16px}
     <img src="assets/emblem.webp" alt="" width="240" height="190">
     <span class="nm">Lords of Finance</span>
     <span>lords.finance</span>
-    <span>In development. No token exists yet.</span>
+    <span>A design in review. No token exists yet.</span>
   </div>
 </footer>
 
