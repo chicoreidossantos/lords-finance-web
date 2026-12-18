@@ -426,6 +426,8 @@ section{scroll-margin-top:16px}
             <dd>He holds Denarus or wDenarus. On an ordinary day he does nothing. He can leave at any fair for one Scutus, or sell at any time.</dd>
             <dt>What he gets</dt>
             <dd>85% of the fair’s rate, paid in ETH. If dollars earn 4% elsewhere, that is about 3.4% a year.</dd>
+            <dt>If he wants, a box</dt>
+            <dd>He chooses once an agio above which he would rather leave on a day of a fall, such as 1%. Then his Denarus leave for that fair and he receives one Scutus plus the agio, in ETH, which by default comes back at the next fair. From 13:00 until the fair settles, an address with a box moves Denarus only within its box.</dd>
             <dt>Or, to buy ETH cheap in falls</dt>
             <dd>He commits Denarus to the <strong>Bench</strong>, or holds the <strong>Bench vault</strong> that does it for him. It buys ETH at a discount when castles are liquidated. It is not a dollar saving.</dd>
           </dl>
@@ -487,7 +489,7 @@ section{scroll-margin-top:16px}
         <div>
           <span class="kicker">A day, in UTC</span>
           <ol class="clock">
-            <li><span class="t">Until 13:00</span><span class="d">Orders come in. Lords change offers. New holders leave ETH. Holders who want out give notice.</span></li>
+            <li><span class="t">Until 13:00</span><span class="d">Orders come in. Lords change offers. New holders leave ETH. Holders who want out give notice or change their box.</span></li>
             <li><span class="t">13:00</span><span class="d">Every order becomes firm.</span></li>
             <li class="key"><span class="t">14:00</span><span class="d">The fair closes.</span></li>
             <li class="key"><span class="t">First valid round after 14:00</span><span class="d">The fair settles at that Chainlink price. No one can bid knowing it.</span></li>
@@ -502,12 +504,12 @@ section{scroll-margin-top:16px}
           <h3>The agio and the Florin Fund</h3>
           <p>In a fall, fewer Lords want to owe. The rate drops toward zero. It never goes below zero.</p>
           <p>If even at zero the Lords will not renew all of it, the fair charges a small premium, the <strong>agio</strong>. Lords who owe less, and newcomers, pay it. Lords who owe more, and holders who leave, receive it. Holders who stay see nothing. Merchants in Amsterdam paid the same kind of premium for bank money.</p>
-          <p>The Florin Fund offers all its room at an agio of 1.25%, as a lender of last resort lends freely at a penalty rate. Only when that room is full does the agio rise above it, up to 3%. <strong>Lords in waiting</strong>, who owe nothing in calm and keep ETH ready, can offer too.</p>
+          <p>The Florin Fund offers all its room at an agio of 1.20%, as a lender of last resort lends freely at a penalty rate. Only when that room is full does the agio rise above it, up to 3%. Holders whose <strong>box</strong> is below 1.20% leave before the fund takes. <strong>Lords in waiting</strong>, who owe nothing in calm and keep ETH ready, can offer too.</p>
         </div>
         <div>
           <div class="example">
             <span class="k">What a holder sees</span>
-            <p>Nothing. His Denarus stays at one. If he leaves that day, he receives a little more than one Scutus for each Denarus. On those days Denarus tends to trade near 1.0125 while the Florin Fund has room, and up to 1.03 when it is full.</p>
+            <p>Nothing, unless his box is below the agio: then he leaves for the day, for a little more than one Scutus per Denarus, in ETH. On those days Denarus tends to trade near 1.012 while the Florin Fund has room, and up to 1.03 when it is full.</p>
           </div>
         </div>
       </div>
@@ -588,11 +590,12 @@ section{scroll-margin-top:16px}
       <span class="kicker">Measured against nine years of ETH</span>
       <ul class="measured">
         <li><span class="n">No final loss</span><span class="u">for any holder while Chainlink’s rounds came on time</span></li>
-        <li><span class="n">22 to 25</span><span class="u">of the 365 fairs a year fell short and charged an agio, most of them at 1.25%</span></li>
+        <li><span class="n">22 to 25</span><span class="u">of the 365 fairs a year fell short and charged an agio, most of them at the Florin Fund’s agio</span></li>
         <li><span class="n">Under one day</span><span class="u">a year with Denarus more than 2% above one</span></li>
+        <li><span class="n">None</span><span class="u">of those fairs closed above 1.01, in a second model with today’s depth, when holders with a tenth of Denarus chose a box at 1%</span></li>
         <li><span class="n">2% to 7%</span><span class="u">of Denarus paid in ETH at marks on the night of 12 to 13 March 2020, the only time with today’s market depth</span></li>
       </ul>
-      <p class="fine">Every month from August 2017 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds from 2021 to 2025. It assumed a Bench of half of Denarus, no Lords in waiting, no Lords who strike, and a Florin Fund as large as Knights would make it: 11.5% to 27.5% of Denarus with today’s market depth. How many Knights will come is not known. With a thinner market the strain grows.</p>
+      <p class="fine">Every month from August 2017 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds from 2021 to 2025. It assumed a Bench of half of Denarus, no Lords in waiting, no Lords who strike, no holders in boxes, and a Florin Fund, at its agio then of 1.25%, as large as Knights would make it: 11.5% to 27.5% of Denarus with today’s market depth. How many Knights will come is not known. With a thinner market the strain grows.</p>
 
       <div class="extreme" aria-labelledby="h-extreme">
         <h3 id="h-extreme">When a holder can receive less than one Scutus</h3>
@@ -613,7 +616,8 @@ section{scroll-margin-top:16px}
       <span class="kicker">Where it may fall short</span>
       <ul class="points">
         <li><strong>In a deep fall, holders may hold ETH for a while.</strong> If no one takes the debt, part of Denarus is paid in ETH. It returns when a fair can take it. Until then its value moves with ETH.</li>
-        <li><strong>In a fall, entering costs more than one.</strong> Newcomers pay the agio: about 1.25% while the Florin Fund has room, up to 3% when it is full. Those who hold lose nothing.</li>
+        <li><strong>In a fall, entering costs more than one.</strong> Newcomers pay the agio: about 1.20% while the Florin Fund has room, up to 3% when it is full. Those who hold lose nothing.</li>
+        <li><strong>Boxes shrink the Florin Fund.</strong> Holders in boxes take the short fairs that paid it, so Knights make a smaller fund, with less room at the marks of a crash. A holder in a low box holds ETH on the day of a crash: he chose it, and is paid the agio for it.</li>
         <li><strong>Holders earn less than outside.</strong> They keep 85% of the rate: 3.4% when the rate is 4%. So holders with dollars leave, about 2.5% of Denarus a month in calm.</li>
         <li><strong>The price can lag.</strong> A round that lags a fast fall, by less than the pools catch, still settles. Measured with a round ten minutes late, the ETH paid was worth up to 7.9% less at the market. With Chainlink’s own rounds on 13 June 2022, up to 11.5%.</li>
         <li><strong>The pools can fail as a check.</strong> The three pools are fixed for good. As liquidity moves, the check weakens. A dollar pool held or broken above the market switches the fair’s check off. A large player can make the fair wait up to two hours at a time.</li>
@@ -661,7 +665,7 @@ section{scroll-margin-top:16px}
       <div class="state">
         <div class="prose">
           <p>The full design, with every rule and its reasons, is in the white paper, <i>The Fairs</i>. It is being reviewed. Nothing has been deployed, and no Denarus, wDenarus or florin exists.</p>
-          <p>Its numbers are still to be set by measuring: the mark at 1.25 and the 1.5, the 4% of a mark, the agio of 1.25% and its cap of 3%, the tithe and the twentieth, and the seven fairs.</p>
+          <p>Its numbers are still to be set by measuring: the mark at 1.25 and the 1.5, the 4% of a mark, the agio of 1.20% and its cap of 3%, the steps of boxes, the tithe and the twentieth, and the seven fairs.</p>
           <p>Later, separate systems could be built on top without touching it: <strong>The Bills</strong>, for Scutus at a fixed term, and <strong>The Markets</strong>, for other collateral and other currencies or commodities. If one fails, Denarus does not notice.</p>
         </div>
         <div>
