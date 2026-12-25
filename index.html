@@ -244,7 +244,7 @@ section{scroll-margin-top:16px}
 .order li.last::before{background:var(--madder);color:var(--paper);box-shadow:none}
 
 /* Risks */
-.measured{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 36px;list-style:none;margin:0 0 14px;padding:0;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2)}
+.measured{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;list-style:none;margin:0 0 14px;padding:0;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2)}
 .measured li{padding:16px 0}
 .measured .n{display:block;font-size:clamp(24px,3vw,30px);line-height:1.1;font-variant-numeric:lining-nums;color:var(--ink)}
 .measured .u{display:block;font-size:16px;line-height:1.45;color:var(--ink-2);margin-top:6px}
@@ -252,7 +252,7 @@ section{scroll-margin-top:16px}
 .extreme{background:var(--warn-bg);border-top:3px double var(--brick);border-bottom:3px double var(--brick);padding:22px 20px;margin:0 0 48px}
 .extreme h3{margin-bottom:6px}
 .extreme>p{max-width:66ch;color:var(--ink-2)}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin-top:14px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 40px;margin-top:14px}
 .cases div{border-top:1px solid var(--rule-2);padding-top:12px}
 .cases .k{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brick);margin-bottom:6px}
 .cases p{font-size:16.5px;margin:0 0 .6em}
@@ -397,7 +397,7 @@ section{scroll-margin-top:16px}
           <h2 id="h-scutus">The Scutus: a dollar paid in ETH</h2>
           <p style="margin-top:14px">Money does two jobs. It is the unit in which prices and debts are written. It is also the thing handed over to pay them. Lords of Finance keeps the two apart.</p>
           <p>The unit is the <strong>Scutus</strong>: the amount of ETH worth one dollar at the price of the moment. It is not a token. A debt of 100 Scutus is paid with ETH worth $100. If ETH has fallen, more ETH is paid. Nobody needs dollars, and nobody can issue the unit.</p>
-          <p>The thing that pays is ETH, held as wstETH: ETH staked with Lido, which earns the staking yield. Prices come from Chainlink, about every hour, in <strong>rounds</strong>. Exchange pools check them.</p>
+          <p>The thing that pays is ETH, held as wstETH: ETH staked with Lido, which earns the staking yield. Prices come from Chainlink, about every hour, in <strong>rounds</strong>. Exchange pools check them at the fair.</p>
           <p><strong>Denarus</strong> is the token people hold. It is worth one Scutus. Savers mostly hold <strong>wDenarus</strong>, which adds the interest to itself: one number that grows.</p>
         </div>
         <aside>
@@ -425,11 +425,11 @@ section{scroll-margin-top:16px}
             <dt>What he does</dt>
             <dd>He holds Denarus or wDenarus. On an ordinary day he does nothing. He can leave at any fair for one Scutus, or sell at any time.</dd>
             <dt>What he gets</dt>
-            <dd>85% of the fair’s rate, paid in ETH. If dollars earn 4% elsewhere, that is about 3.4% a year.</dd>
-            <dt>If he wants, a box</dt>
-            <dd>He chooses once an agio above which he would rather leave on a day of a fall, such as 1%. Then his Denarus leave for that fair and he receives one Scutus plus the agio, in ETH, which by default comes back at the next fair. From 13:00 until the fair settles, an address with a box moves Denarus only within its box.</dd>
+            <dd>85% of the fair’s rate, paid in ETH. If a lending platform pays 4% a year, the fair’s rate sits near 4.7%, so he earns about the same.</dd>
+            <dt>If he wants, a notice with a price</dt>
+            <dd>He names a premium above which he would rather leave on a day of a fall, such as 1%. If a fair goes beyond it, those Denarus leave, and he receives one Scutus plus the premium for each, in ETH. Nothing comes back by itself. It is a product for robots and traders.</dd>
             <dt>Or, to buy ETH cheap in falls</dt>
-            <dd>He commits Denarus to the <strong>Bench</strong>, or holds the <strong>Bench vault</strong> that does it for him. It buys ETH at a discount when castles are liquidated. It is not a dollar saving.</dd>
+            <dd>He commits Denarus to the <strong>Bench</strong>, or holds the <strong>Bench vault</strong> that does it for him. It buys ETH about 4% below the price of the round when castles are liquidated. It also bears its share of a loss that the Florin Fund cannot cover. It is not a dollar saving.</dd>
           </dl>
         </article>
         <article class="role acc-lord">
@@ -440,7 +440,7 @@ section{scroll-margin-top:16px}
             <dt>What he does</dt>
             <dd>He keeps ETH in his own <strong>castle</strong>. He leaves one standing offer: how much he wants to owe, and the highest rate he will pay. It renews by itself every day.</dd>
             <dt>What he must keep</dt>
-            <dd>ETH worth at least $1.50 for each dollar he owes, to take ETH out or borrow more. At $1.25 or less, part of his debt is taken from him.</dd>
+            <dd>ETH worth at least $1.50 for each dollar he owes, to borrow more, or to take ETH out other than to pay debt. At $1.25 or less, part of his debt is taken from him.</dd>
             <dt>What he gets</dt>
             <dd>Dollars against his ETH, which keeps earning the staking yield. He pays the fair’s rate.</dd>
           </dl>
@@ -455,7 +455,9 @@ section{scroll-margin-top:16px}
             <dt>What he gets</dt>
             <dd>The staking yield. The <strong>Knights’ tithe</strong>, 10% of all interest. In falls, the agio on the debt the fund takes at fairs, and 4% on the debt it takes at marks.</dd>
             <dt>What he risks</dt>
-            <dd>The fund owes while ETH may keep falling. It bears first the losses of castles that sink too fast. He leaves at the seventh fair after his notice that ends with the fund owing nothing.</dd>
+            <dd>The fund owes while ETH may keep falling. It bears first the losses of castles that fall under water.</dd>
+            <dt>How he leaves</dt>
+            <dd>At once, at any fair with a fresh price: he hands in Denarus for his share of what the fund owes, and leaves in it 4% of his net share. Or for free, by notice, at the first fair from the seventh that ends with the fund owing nothing.</dd>
           </dl>
         </article>
       </div>
@@ -475,7 +477,7 @@ section{scroll-margin-top:16px}
           <span class="num">1 · Every day</span>
           <h3>The fair</h3>
           <p>The <strong>fair</strong> is a short auction, once a day, at 14:00 UTC. Each Lord says how much he wants to owe for the next day, and at what highest rate. Holders need do nothing: their Denarus are renewed on their own. Those who want can name the least rate at which they lend.</p>
-          <p>The fair finds the one rate at which what Lords want to borrow meets what holders want to lend. Everyone pays that rate. It sits between what dollars earn outside and what Lords pay to borrow them outside, since anyone can move money between the fair and the outside.</p>
+          <p>The fair finds the one rate at which what Lords want to borrow meets what holders want to lend. Every Lord pays that rate. In calm, it sits between what dollars earn outside and what Lords pay to borrow them outside, since anyone can move money between the fair and the outside.</p>
           <p>Nothing much moves. A Lord who renews pays only the day’s interest. On 400,000 Scutus at 3% a year, that is about $33. The interest is paid in ETH and shared so:</p>
           <div class="split" aria-label="How the interest is shared">
             <div class="bar" aria-hidden="true"><span class="b-h">Holders 85%</span><span class="b-k">10%</span><span class="b-s"></span></div>
@@ -489,10 +491,11 @@ section{scroll-margin-top:16px}
         <div>
           <span class="kicker">A day, in UTC</span>
           <ol class="clock">
-            <li><span class="t">Until 13:00</span><span class="d">Orders come in. Lords change offers. New holders leave ETH. Holders who want out give notice or change their box.</span></li>
+            <li><span class="t">Until 13:00</span><span class="d">Orders come in. Lords change offers. New holders leave ETH. Holders and Knights who want out give notice.</span></li>
             <li><span class="t">13:00</span><span class="d">Every order becomes firm.</span></li>
             <li class="key"><span class="t">14:00</span><span class="d">The fair closes.</span></li>
-            <li class="key"><span class="t">First valid round after 14:00</span><span class="d">The fair settles at that Chainlink price. No one can bid knowing it.</span></li>
+            <li class="key"><span class="t">First valid round after 14:00</span><span class="d">It sets the price of the fair. No one can bid knowing it.</span></li>
+            <li class="key"><span class="t">Ten minutes after it, at least</span><span class="d">The fair settles, once castles have been marked at that price.</span></li>
             <li><span class="t">Next 24 hours</span><span class="d">Holders’ interest accrues second by second.</span></li>
           </ol>
         </div>
@@ -503,13 +506,13 @@ section{scroll-margin-top:16px}
           <span class="num">2 · When Lords want to owe less</span>
           <h3>The agio and the Florin Fund</h3>
           <p>In a fall, fewer Lords want to owe. The rate drops toward zero. It never goes below zero.</p>
-          <p>If even at zero the Lords will not renew all of it, the fair charges a small premium, the <strong>agio</strong>. Lords who owe less, and newcomers, pay it. Lords who owe more, and holders who leave, receive it. Holders who stay see nothing. Merchants in Amsterdam paid the same kind of premium for bank money.</p>
-          <p>The Florin Fund offers all its room at an agio of 1.20%, as a lender of last resort lends freely at a penalty rate. Only when that room is full does the agio rise above it, up to 3%. Holders whose <strong>box</strong> is below 1.20% leave before the fund takes. <strong>Lords in waiting</strong>, who owe nothing in calm and keep ETH ready, can offer too.</p>
+          <p>If even at zero the Lords will not renew all of it, the fair charges a small premium, the <strong>agio</strong>. Lords who owe less, and newcomers, pay it. Lords who owe more, and holders who leave, receive it. Holders who stay pay nothing, and earn no interest that day. Merchants in Amsterdam paid the same kind of premium for bank money.</p>
+          <p>The Florin Fund offers all its room at an agio of 1.20%, as a lender of last resort lends freely at a penalty rate. Only when that room is full does the agio rise above it, up to 3%. Notices with a price below 1.20% leave before the fund takes. Denarus in the Bench leave only at 1.25%, once the fund is full. <strong>Lords in waiting</strong>, who owe nothing in calm and keep ETH ready, can offer too.</p>
         </div>
         <div>
           <div class="example">
             <span class="k">What a holder sees</span>
-            <p>Nothing, unless his box is below the agio: then he leaves for the day, for a little more than one Scutus per Denarus, in ETH. On those days Denarus tends to trade near 1.012 while the Florin Fund has room, and up to 1.03 when it is full.</p>
+            <p>A day without interest, unless he gave a notice with a price below the agio: then he leaves, for a little more than one Scutus per Denarus, in ETH. On those days Denarus tends to trade near 1.012 while the Florin Fund has room, and up to 1.03 when it is full.</p>
           </div>
         </div>
       </div>
@@ -527,7 +530,7 @@ section{scroll-margin-top:16px}
           <ol class="order">
             <li><span>The <strong>Bench</strong>: holders who committed Denarus. Their Denarus cancel the debt, all by the same fraction, and they receive the ETH, about 4% below the price of the round.</span></li>
             <li><span>Whoever triggers the mark, if he cancels the debt with his own Denarus. Anyone can trigger it, and he is paid for it.</span></li>
-            <li><span>The Florin Fund, while its own coverage stays at 3 or more.</span></li>
+            <li><span>The Florin Fund, while its ETH stays worth at least twice what it owes.</span></li>
             <li class="last"><span>Only then, holders, in ETH. See step 5.</span></li>
           </ol>
         </div>
@@ -549,7 +552,7 @@ section{scroll-margin-top:16px}
             <li><span class="sw" style="background:var(--z-free)"></span><span><b>1.5 or more.</b> He can take ETH out, or offer to owe more, as long as he stays at 1.5.</span></li>
             <li><span class="sw" style="background:var(--z-hold)"></span><span><b>Above 1.25, below 1.5.</b> He keeps what he owes. He cannot borrow more, nor take ETH out unless he pays down debt in the same step. From 1.5, a fall of 17% reaches the mark.</span></li>
             <li><span class="sw" style="background:var(--z-mark)"></span><span><b>1.25 or less.</b> Marked: part of the debt is taken, with ETH plus 4%, back to 1.5.</span></li>
-            <li><span class="sw" style="background:var(--z-water)"></span><span><b>Below 1.04.</b> Under water: it cannot pay the 4%. The Florin Fund makes it good as far as it can, and its Knights bear the loss.</span></li>
+            <li><span class="sw" style="background:var(--z-water)"></span><span><b>Below 1.04.</b> Under water: it gives up all its debt for what it has left. If that is less than one Scutus for each Scutus, the Florin Fund makes up the rest as far as it can, and its Knights bear the loss.</span></li>
           </ul>
         </div>
       </div>
@@ -558,7 +561,7 @@ section{scroll-margin-top:16px}
         <div class="txt">
           <span class="num">4 · Between fairs</span>
           <h3>Striking</h3>
-          <p>A Lord can <strong>strike</strong> new Denarus between fairs, in a castle that owes nothing, at the same 1.5, and sell them at once. For the next seven fairs he must keep offering to owe that debt, at the rate of the last covered fair, even at fairs that fall short. He can still pay it back with Denarus, and a mark can still take it.</p>
+          <p>A Lord can <strong>strike</strong> new Denarus between fairs, in a castle that owes nothing, at the same 1.5, and sell them at once. For the next seven fairs he must keep offering to owe that debt, even at fairs that fall short, at any rate up to that of the last fair before he struck that did not fall short. He can still pay it back with Denarus, and a mark can still take it.</p>
           <p>So when dollars are scarce, Lords can strike and sell, and the price of Denarus stays closer to one. Striking is closed from 13:00 until the fair settles.</p>
         </div>
       </div>
@@ -567,8 +570,8 @@ section{scroll-margin-top:16px}
         <div class="txt">
           <span class="num">5 · Only at the very end</span>
           <h3>The promise, kept in ETH</h3>
-          <p>If no one takes the debt, part of every holder’s Denarus is paid in ETH instead of being renewed: one Scutus, plus a premium, for each Denarus paid. Each holder gets his share.</p>
-          <p>By default that ETH goes back into Denarus as soon as a fair can take it. A holder can choose instead to keep it. Nothing is ever auctioned, so no crash can sell his dollar off for less.</p>
+          <p>If no one takes the debt, part of every holder’s Denarus is paid in ETH instead of being renewed: one Scutus, plus a premium, for each Denarus paid; or, from a castle under water, what it has left, made up to one by the Florin Fund where it can. Each holder gets his share.</p>
+          <p>By default that ETH goes back into Denarus as soon as a fair can take it, and can fall until then. A holder can choose instead to keep it.</p>
         </div>
         <div>
           <div class="example">
@@ -584,46 +587,56 @@ section{scroll-margin-top:16px}
     <section id="risks" aria-labelledby="h-risks">
       <div class="section-head">
         <h2 id="h-risks">Risks</h2>
-        <p>What was measured, where it may fall short, and the two cases in which a holder can receive less than one Scutus.</p>
+        <p>What was measured, the four cases in which a holder can receive less than one Scutus, and where it may fall short.</p>
       </div>
 
-      <span class="kicker">Measured against nine years of ETH</span>
+      <span class="kicker">Measured against ETH since 2018</span>
       <ul class="measured">
-        <li><span class="n">No final loss</span><span class="u">for any holder while Chainlink’s rounds came on time</span></li>
-        <li><span class="n">22 to 25</span><span class="u">of the 365 fairs a year fell short and charged an agio, most of them at the Florin Fund’s agio</span></li>
-        <li><span class="n">Under one day</span><span class="u">a year with Denarus more than 2% above one</span></li>
-        <li><span class="n">None</span><span class="u">of those fairs closed above 1.01, in a second model with today’s depth, when holders with a tenth of Denarus chose a box at 1%</span></li>
-        <li><span class="n">2% to 7%</span><span class="u">of Denarus paid in ETH at marks on the night of 12 to 13 March 2020, the only time with today’s market depth</span></li>
+        <li><span class="n">Always renewed</span><span class="u">In none of the 105 months of the central case were Denarus paid out in ETH because no one took the debt</span></li>
+        <li><span class="n">About 29</span><span class="u">of the 365 fairs a year fell short and charged an agio, nearly all at the Florin Fund’s 1.20%</span></li>
+        <li><span class="n">Within 2%</span><span class="u">Denarus never stood further than that above one in the central case</span></li>
+        <li><span class="n">6.8%</span><span class="u">lost by the Knights against wstETH in their worst month in the central case, June 2022, at the median of the runs, and 8.1% in the worst run</span></li>
+        <li><span class="n">Nothing lost</span><span class="u">by holders outside the Bench on the night of 12 to 13 March 2020, with Chainlink’s price stopped for four hours and no Knights leaving, in the 67 cases run so</span></li>
+        <li><span class="n">2.21%</span><span class="u">of what he had in the Bench is the most a member lost that night: in the worst of 120 draws, with a fund of 5% of Denarus and all its Knights leaving just before</span></li>
       </ul>
-      <p class="fine">Every month from August 2017 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds from 2021 to 2025. It assumed a Bench of half of Denarus, no Lords in waiting, no Lords who strike, no holders in boxes, and a Florin Fund, at its agio then of 1.25%, as large as Knights would make it: 11.5% to 27.5% of Denarus with today’s market depth. How many Knights will come is not known. With a thinner market the strain grows.</p>
+      <p class="fine">One simulated history, from January 2018 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds since August 2020; before that, the model builds them. In the central case Denarus grows from $100 million to $3 billion, half of it is in the Bench, half of that in the Bench vault, and the Florin Fund is worth about half of Denarus. How many savers and Knights will come is not known. In other cases holders were paid in ETH: with no Bench or a small one, without the Bench vault, or in a fall of a year, as in 2018, in which castles, Bench and Knights do not come back. In that fall, in the central case, the largest fair paid 23% of its Denarus in ETH at the median of the runs (26% in the worst), held about a day. The white paper gives every case.</p>
 
       <div class="extreme" aria-labelledby="h-extreme">
         <h3 id="h-extreme">When a holder can receive less than one Scutus</h3>
-        <p>Only in two extreme cases.</p>
+        <p>In four cases.</p>
         <div class="cases">
           <div>
-            <span class="k">1 · Castles sink too fast</span>
-            <p>A castle falls under water only after a jump of about 17% between two rounds. That needs a stalled oracle or network. The Florin Fund makes it good while its own coverage stays at 3. Beyond that, holders bear the loss, in proportion, and it is final.</p>
-            <p>In a test with no round for four hours on the night of 12 March 2020, while ETH fell 35%, holders lost 0.10% to 0.31% of Denarus.</p>
+            <span class="k">1 · Castles under water</span>
+            <p>A jump of about 17% or more between two rounds, or a stalled oracle or network, can leave castles under water. If the Florin Fund cannot make them good, or falls under water itself, those who take the debt bear the rest, by the same fraction: the Bench while it has Denarus, whoever triggers the mark if he cancels, and holders paid in ETH.</p>
           </div>
           <div>
-            <span class="k">2 · Chainlink stops for two days</span>
-            <p>After 48 hours without a valid price, the system closes. If ETH, or stETH against ETH, has fallen more than 10% by then with no exchange pool to show it, the ETH holders receive is worth less than a dollar at the market.</p>
+            <span class="k">2 · No price for two days</span>
+            <p>If for two days there is no price of wstETH the system can count on, anyone can close it. Holders share what the Florin Fund cannot pay, and can bear a fall of wstETH.</p>
+          </div>
+          <div>
+            <span class="k">3 · Lido</span>
+            <p>All the system holds is ETH staked with Lido. A fault in Lido, or a change its governance makes to stETH, could cost a holder up to all his Denarus.</p>
+          </div>
+          <div>
+            <span class="k">4 · An error in the code</span>
+            <p>Once the system is launched no one can change the contracts, so no one can mend an error in them. It could cost a holder up to all his Denarus.</p>
           </div>
         </div>
+        <p style="margin-top:16px">Otherwise he receives at least one Scutus. But its ETH can be worth less than a dollar if Chainlink’s round is late or wrong, if stETH falls unseen, or if ETH falls in the ten minutes before payment.</p>
       </div>
 
       <span class="kicker">Where it may fall short</span>
       <ul class="points">
         <li><strong>In a deep fall, holders may hold ETH for a while.</strong> If no one takes the debt, part of Denarus is paid in ETH. It returns when a fair can take it. Until then its value moves with ETH.</li>
-        <li><strong>In a fall, entering costs more than one.</strong> Newcomers pay the agio: about 1.20% while the Florin Fund has room, up to 3% when it is full. Those who hold lose nothing.</li>
-        <li><strong>Boxes shrink the Florin Fund.</strong> Holders in boxes take the short fairs that paid it, so Knights make a smaller fund, with less room at the marks of a crash. A holder in a low box holds ETH on the day of a crash: he chose it, and is paid the agio for it.</li>
-        <li><strong>Holders earn less than outside.</strong> They keep 85% of the rate: 3.4% when the rate is 4%. So holders with dollars leave, about 2.5% of Denarus a month in calm.</li>
-        <li><strong>The price can lag.</strong> A round that lags a fast fall, by less than the pools catch, still settles. Measured with a round ten minutes late, the ETH paid was worth up to 7.9% less at the market. With Chainlink’s own rounds on 13 June 2022, up to 11.5%.</li>
-        <li><strong>The pools can fail as a check.</strong> The three pools are fixed for good. As liquidity moves, the check weakens. A dollar pool held or broken above the market switches the fair’s check off. A large player can make the fair wait up to two hours at a time.</li>
-        <li><strong>Everything rests on Lido.</strong> All the system holds is ETH staked with Lido. A fault in Lido, or a change its governance makes, reaches every castle, the Florin Fund and every holder at once. stETH can fall against ETH.</li>
-        <li><strong>The safety net depends on who comes.</strong> The Florin Fund starts empty. The Bench can shrink in a fall of several days. Cheaper relief at fairs, such as Lords who strike, shrinks the fund. If that relief leaves at once, the smaller fund stands alone.</li>
-        <li><strong>At launch the founder may weigh more than his share.</strong> With few Lords, his offer may set the rate. If he owns all the Florin Fund, he can push short fairs up to 3%. Measured, at up to 23 fairs a year. Other Knights joining make it pay less.</li>
+        <li><strong>In a fall, entering costs more than one.</strong> Newcomers pay the agio: about 1.20% while the Florin Fund has room, up to 3% when it is full. Those who already hold do not pay it.</li>
+        <li><strong>Notices with a price shrink the Florin Fund.</strong> They take the short fairs that paid it, so Knights make a smaller fund and bear more of a crash. If the robots that give them leave and do not come back, the Knights’ worst month cost up to 23.3% against wstETH.</li>
+        <li><strong>Holders earn 85% of the rate.</strong> So Lords pay about 18% more than what lending platforms pay depositors. That is still below what those platforms charge borrowers.</li>
+        <li><strong>The price can lag.</strong> A round that lags a fast fall, by less than the pools catch, still settles. With Chainlink’s own rounds since August 2020, about 7 fairs a year paid less than 0.99 dollars a Scutus at the market, the worst 0.944, and about as many more than 1.01.</li>
+        <li><strong>The pools can fail as a check.</strong> The three pools are fixed for good. As liquidity moves, the check weakens. A dollar pool broken above the market switches the fair’s check off. A large player can make the fair wait up to two hours at a time.</li>
+        <li><strong>stETH can fall against ETH.</strong> The ETH in castles is valued at market, so a fall of stETH marks them. A sudden one can leave them under water, and it lowers the Florin Fund in the same fall.</li>
+        <li><strong>Knights may leave during a fall.</strong> The Florin Fund is then smaller for the next leg of it. The 4% they pay stays in the fund.</li>
+        <li><strong>The safety net depends on who comes.</strong> The Florin Fund starts empty. The Bench may shrink in a fall. Cheaper relief at fairs, such as Lords who strike, shrinks the fund. If that relief leaves at once, the smaller fund stands alone.</li>
+        <li><strong>At launch the founder may weigh more than his share.</strong> With few Lords, his offer may set the rate. If he also holds the Denarus his debt backs and is the only Knight, he gets back the interest he pays. As other Lords and Knights come in, his offer weighs no more than any other of its size.</li>
         <li><strong>Large players can move a day’s price.</strong> A large Lord or holder can move the rate or the agio of a fair, at the expense of others.</li>
         <li><strong>A crowded network</strong> can keep anyone from marking a castle, or triggering the fair, for a while.</li>
       </ul>
@@ -665,7 +678,7 @@ section{scroll-margin-top:16px}
       <div class="state">
         <div class="prose">
           <p>The full design, with every rule and its reasons, is in the white paper, <i>The Fairs</i>. It is being reviewed. Nothing has been deployed, and no Denarus, wDenarus or florin exists.</p>
-          <p>Its numbers are still to be set by measuring: the mark at 1.25 and the 1.5, the 4% of a mark, the agio of 1.20% and its cap of 3%, the steps of boxes, the tithe and the twentieth, and the seven fairs.</p>
+          <p>Its numbers are still to be set by measuring: the mark at 1.25 and the 1.5, the 4% of a mark, the agio of 1.20% and its cap of 3%, how far the Florin Fund lends, the Bench’s 1.25%, the 4% of a Knight who leaves at once, the tithe and the twentieth, and the seven fairs.</p>
           <p>Later, separate systems could be built on top without touching it: <strong>The Bills</strong>, for Scutus at a fixed term, and <strong>The Markets</strong>, for other collateral and other currencies or commodities. If one fails, Denarus does not notice.</p>
         </div>
         <div>
@@ -673,7 +686,8 @@ section{scroll-margin-top:16px}
           <ul>
             <li>Whether Knights would fill the Florin Fund to the size measured.</li>
             <li>How many Lords in waiting would come, and whether they would leave together.</li>
-            <li>How large the Bench would be in practice.</li>
+            <li>How large the Bench would be in practice, and how many savers would stay in the Bench vault through a fall.</li>
+            <li>How many Knights would come back after a fall that lasts a year.</li>
             <li>How many Lords would strike between fairs, and whether they would strike in a large fall.</li>
           </ul>
         </div>
