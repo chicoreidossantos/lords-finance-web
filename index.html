@@ -244,10 +244,25 @@ section{scroll-margin-top:16px}
 .order li.last::before{background:var(--madder);color:var(--paper);box-shadow:none}
 
 /* Risks */
-.measured{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;list-style:none;margin:0 0 14px;padding:0;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2)}
-.measured li{padding:16px 0}
-.measured .n{display:block;font-size:clamp(24px,3vw,30px);line-height:1.1;font-variant-numeric:lining-nums;color:var(--ink)}
-.measured .u{display:block;font-size:16px;line-height:1.45;color:var(--ink-2);margin-top:6px}
+.earn{width:100%;border-collapse:collapse;margin:0 0 14px;border-top:3px double var(--gold-2);border-bottom:3px double var(--gold-2)}
+.earn th,.earn td{text-align:left;vertical-align:top;padding:14px 28px 14px 0;border-bottom:1px dotted var(--rule-2);font-size:16.5px;line-height:1.45}
+.earn tr:last-child>*{border-bottom:0}
+.earn thead th{font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-2);padding:10px 28px 10px 0}
+.earn tbody th{font-size:19px;font-weight:600;color:var(--ink);width:21%}
+.earn td{color:var(--ink-2)}
+.earn td:nth-child(2){width:36%}
+.earn td strong{display:block;font-size:20px;font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:3px;font-variant-numeric:lining-nums}
+@media (max-width:680px){
+.earn thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.earn,.earn tbody,.earn tr,.earn th,.earn td{display:block;width:auto!important}
+.earn tr{padding:14px 0;border-bottom:1px dotted var(--rule-2)}
+.earn tr:last-child{border-bottom:0}
+.earn tbody th,.earn td{padding:0 0 8px;border-bottom:0}
+.earn td::before{content:attr(data-l);display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;color:var(--ink-2)}
+}
+.held{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 48px;margin:0 0 52px}
+.held .points{grid-template-columns:minmax(0,1fr)}
+.wrong{margin:0 0 16px}
 .fine{font-family:var(--font-sans);font-size:13.5px;line-height:1.55;color:var(--ink-2);max-width:80ch;margin:0 0 44px}
 .extreme{background:var(--warn-bg);border-top:3px double var(--brick);border-bottom:3px double var(--brick);padding:22px 20px;margin:0 0 48px}
 .extreme h3{margin-bottom:6px}
@@ -357,7 +372,7 @@ section{scroll-margin-top:16px}
       <ul>
         <li><a href="#people">Who takes part</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#risks">Risks</a></li>
+        <li><a href="#results">Results</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#status">Status</a></li>
         <li><a href="#read">Read</a></li>
@@ -584,23 +599,48 @@ section{scroll-margin-top:16px}
 
     <hr class="fillet">
 
-    <section id="risks" aria-labelledby="h-risks">
+    <section id="results" aria-labelledby="h-results">
       <div class="section-head">
-        <h2 id="h-risks">Risks</h2>
-        <p>What was measured, the four cases in which a holder can receive less than one Scutus, and where it may fall short.</p>
+        <h2 id="h-results">How did The Fairs hold up?</h2>
+        <p>In a simulation, against ETH’s prices since 2018. Nothing has been deployed.</p>
       </div>
 
-      <span class="kicker">Measured against ETH since 2018</span>
-      <ul class="measured">
-        <li><span class="n">Always renewed</span><span class="u">In none of the 105 months of the central case were Denarus paid out in ETH because no one took the debt</span></li>
-        <li><span class="n">About 29</span><span class="u">of the 365 fairs a year fell short and charged an agio, nearly all at the Florin Fund’s 1.20%</span></li>
-        <li><span class="n">Within 2%</span><span class="u">Denarus never stood further than that above one in the central case</span></li>
-        <li><span class="n">6.8%</span><span class="u">lost by the Knights against wstETH in their worst month in the central case, June 2022, at the median of the runs, and 8.1% in the worst run</span></li>
-        <li><span class="n">Nothing lost</span><span class="u">by holders outside the Bench on the night of 12 to 13 March 2020, with Chainlink’s price stopped for four hours and no Knights leaving, in the 67 cases run so</span></li>
-        <li><span class="n">2.21%</span><span class="u">of what he had in the Bench is the most a member lost that night: in the worst of 120 draws, with a fund of 5% of Denarus and all its Knights leaving just before</span></li>
-      </ul>
-      <p class="fine">One simulated history, from January 2018 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds since August 2020; before that, the model builds them. In the central case Denarus grows from $100 million to $3 billion, half of it is in the Bench, half of that in the Bench vault, and the Florin Fund is worth about half of Denarus. How many savers and Knights will come is not known. In other cases holders were paid in ETH: with no Bench or a small one, without the Bench vault, or in a fall of a year, as in 2018, in which castles, Bench and Knights do not come back. In that fall, in the central case, the largest fair paid 23% of its Denarus in ETH at the median of the runs (26% in the worst), held about a day. The white paper gives every case.</p>
+      <span class="kicker">What each one earned, and his worst moment</span>
+      <table class="earn">
+        <thead><tr><th scope="col">Who</th><th scope="col">A year, over the whole period</th><th scope="col">His worst moment</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Holder</th><td data-l="A year"><strong>About 4.9% in interest</strong>85% of the fair’s rate, which averaged 5.8%</td><td data-l="Worst moment">At about 7 fairs a year, those who left got less than 0.99 dollars a Scutus, at worst 0.944. At about as many, more than 1.01</td></tr>
+          <tr><th scope="row">Saver in the Bench vault</th><td data-l="A year"><strong>5.6% more than wDenarus</strong>4.5% in the lowest run</td><td data-l="Worst moment">10% below wDenarus, at the worst minute of March 2020. He ended that month 14% above it</td></tr>
+          <tr><th scope="row">Knight</th><td data-l="A year"><strong>5.0% more than wstETH</strong>which itself earns the staking yield</td><td data-l="Worst moment">6.8% below wstETH, in June 2022, and 8.1% in the worst run</td></tr>
+          <tr><th scope="row">Lord</th><td data-l="A year"><strong>Paid 5.8% in interest</strong>What he earned depends on ETH, and was not measured</td><td data-l="Worst moment">At fairs that fell short, those who owed less paid the agio, nearly always 1.20%</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Medians of the twelve runs of the central case, from January 2018 to September 2026, with Binance’s prices by the minute and Chainlink’s own rounds since August 2020; before that, the model builds them, and it leaves out Chainlink’s stall of March 2020. What fairs paid at the market is from Chainlink’s own rounds. Denarus grows from $100 million to $3 billion, half of it is in the Bench, and half of that in the Bench vault. Two of these figures are set by the model, not found by it. In calm, holders are paid what dollars earn on a lending platform. And Knights fill the Florin Fund until they earn 5% a year more than with wstETH: what was found is the size it reaches, about half of Denarus. How many savers and Knights will come is not known.</p>
 
+      <div class="held">
+        <div>
+          <span class="kicker">What held</span>
+          <ul class="points">
+            <li><strong>Denarus were always renewed.</strong> In none of the 105 months of the central case were any paid out in ETH because no one took the debt.</li>
+            <li><strong>Denarus stayed close to one.</strong> In the central case it never stood more than 2% above it.</li>
+            <li><strong>The night of 12 to 13 March 2020.</strong> With Chainlink’s price stopped for four hours, and no Knights leaving, holders outside the Bench lost nothing in the 67 cases run so.</li>
+            <li><strong>The Florin Fund was never marked,</strong> in any case that recorded its coverage.</li>
+            <li><strong>A year like 2018,</strong> when ETH lost more than 80%. In the central case, even with no new Knights, no fair reached the 3% cap.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="kicker">What gave way</span>
+          <ul class="points">
+            <li><strong>About 29 fairs a year fell short.</strong> Entering on those days cost the agio, nearly always 1.20%.</li>
+            <li><strong>A year like 2018 in which no castles, Bench or Knights come back.</strong> In the central case the largest fair paid 23% of its Denarus in ETH, 26% in the worst run, held about a day. In the worst run of the 23 cases, 35%.</li>
+            <li><strong>That night, without the Bench vault or with a Bench of a tenth or none.</strong> In 6 of the 67 cases, marks paid ETH to holders: up to 10.4% of Denarus at the median, 17.7% in the worst draw.</li>
+            <li><strong>The Bench, that night.</strong> It lost nothing in the central case. The most a member lost in any case was 2.21% of what he had in it: in the worst of 120 draws, with a fund of 5% of Denarus and all its Knights leaving just before.</li>
+            <li><strong>Knights in a small fund.</strong> With a fund of 5% of Denarus they earned 27% a year more than wstETH, and their worst month cost up to 23.3%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="risks" class="wrong">What could still go wrong</h3>
       <div class="extreme" aria-labelledby="h-extreme">
         <h3 id="h-extreme">When a holder can receive less than one Scutus</h3>
         <p>In four cases.</p>
